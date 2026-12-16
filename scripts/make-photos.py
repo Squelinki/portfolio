@@ -15,18 +15,19 @@ from PIL import Image, ImageFilter, ImageOps
 HEIGHT = 720
 QUALITY = 70
 PHOTOS = [
-    # (original file, output name, ratio, cx, cy, zoom)
-    ("IMG_2354.jpg", "tfr-hosting", (3, 2), 0.62, 0.62, 1.15),
-    ("IMG_2350.jpg", "tfr-theatre", (3, 2), 0.5, 0.53, 1.0),
-    ("IMG_2449.jpg", "tfr-keynote", (3, 2), 0.5, 0.5, 1.0),
-    ("IMG_2444.jpg", "tfr-team", (3, 2), 0.5, 0.5, 1.0),
-    ("IMG_2447.jpg", "tfr-booth", (3, 2), 0.5, 0.3, 1.0),
-    ("IMG_2439.jpg", "tfr-seat", (3, 2), 0.5, 0.5, 1.0),
-    ("IMG_1928.jpg", "frontier-keynote", (3, 2), 0.5, 0.5, 1.0),
-    ("IMG_1924.jpg", "frontier-clubmed", (3, 2), 0.5, 0.5, 1.0),
-    ("aws-summit.png", "aws-summit", (3, 2), 0.5, 0.556, 1.0),
-    ("vivatech-wahl.png", "vivatech-wahl", (3, 2), 0.5, 0.369, 1.0),
-    ("vivatech-duo.png", "vivatech-duo", (3, 2), 0.5, 0.523, 1.0),
+    # (original file, output name, ratio, cx, cy, zoom). The output name is the file name Google
+    # sees: a few words that describe the photo, with "samy-thiam" when Samy is in it.
+    ("IMG_2354.jpg", "samy-thiam-hosting-microsoft-booth-theatre", (3, 2), 0.62, 0.62, 1.15),
+    ("IMG_2350.jpg", "samy-thiam-microsoft-booth-theatre-tech-for-retail", (3, 2), 0.5, 0.53, 1.0),
+    ("IMG_2449.jpg", "tech-for-retail-danone-microsoft-keynote", (3, 2), 0.5, 0.5, 1.0),
+    ("IMG_2444.jpg", "samy-thiam-microsoft-booth-team-tech-for-retail", (3, 2), 0.5, 0.5, 1.0),
+    ("IMG_2447.jpg", "samy-thiam-microsoft-booth-tech-for-retail", (3, 2), 0.5, 0.3, 1.0),
+    ("IMG_2439.jpg", "samy-thiam-tech-for-retail-front-row", (3, 2), 0.5, 0.5, 1.0),
+    ("IMG_1928.jpg", "microsoft-frontier-tour-paris-keynote", (3, 2), 0.5, 0.5, 1.0),
+    ("IMG_1924.jpg", "microsoft-frontier-tour-paris-club-med", (3, 2), 0.5, 0.5, 1.0),
+    ("aws-summit.png", "aws-summit-paris-community-lounge", (3, 2), 0.5, 0.556, 1.0),
+    ("vivatech-wahl.png", "samy-thiam-vivatech-la-poste-philippe-wahl", (3, 2), 0.5, 0.369, 1.0),
+    ("vivatech-duo.png", "samy-thiam-vivatech-la-poste-booth", (3, 2), 0.5, 0.523, 1.0),
 ]
 
 

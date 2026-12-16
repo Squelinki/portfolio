@@ -4,6 +4,17 @@ declare module 'virtual:media' {
   export function media(path: string | undefined): string;
   /** Pixel size of an image from public/media, read at build time. */
   export function mediaSize(path: string | undefined): { width: number; height: number } | undefined;
+  /**
+   * A photo ready for <img>: the web versions made by scripts/web-images.py (srcSet, largest one in
+   * src, tiny blurred preview) or, without them, the original file. Size: 1080 × 720 if unknown.
+   */
+  export function picture(path: string | undefined): {
+    src: string;
+    srcSet: string | undefined;
+    placeholder: string | undefined;
+    width: number;
+    height: number;
+  };
 }
 
 declare module 'virtual:qr' {

@@ -147,7 +147,7 @@ export interface Track {
 }
 
 export interface GalleryPhoto {
-  /** Media path, e.g. /media/photos/tfr-hosting.webp. */
+  /** Media path, e.g. /media/photos/samy-thiam-hosting-microsoft-booth-theatre.webp. */
   image: string;
   /** Short caption shown under the ring and in the enlarged view. */
   caption: string;
@@ -217,6 +217,8 @@ export const about = aboutJson as {
   statement: string;
   paragraphs: string[];
   facts: { label: string; value: string }[];
+  /** Portrait shown under the title (a real image Google can tie to the name). */
+  portrait: { show: boolean; alt: string };
   boardTitle: string;
   stats: { value: string; label: string }[];
 };

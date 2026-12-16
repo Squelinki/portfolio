@@ -4,3 +4,4 @@ dist-ssr
 dist-preview
 .DS_Store
 __pycache__
+public/media/web/

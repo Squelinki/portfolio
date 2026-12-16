@@ -1,11 +1,14 @@
 import { Fragment, useEffect, useMemo, useRef } from 'react';
-import { about } from '../content';
+import { picture } from 'virtual:media';
+import { about, site } from '../content';
 import { MOTION_OK } from '../lib/gsap';
 import { useGsap } from '../lib/useGsap';
 import { splitWords } from '../lib/text';
 import { SlotChip } from './SlotChip';
 
 const FLAP_CHARS = '0123456789KM+';
+/** The portrait: the same photo as the 3D badge, here as a real image that Google ties to the name. */
+const portrait = picture(site.portrait);
 const CELLS = 4;
 
 /** Split-flap board (like a departures board): the numbers flip into place when it comes into view. */
@@ -134,6 +137,25 @@ export function About() {
           <h2 id="about-title" className="about-title" data-reveal>
             {about.title}
           </h2>
+          {about.portrait?.show && (
+            <figure className="about-portrait" data-reveal>
+              <img
+                src={portrait.src}
+                srcSet={portrait.srcSet}
+                sizes={portrait.srcSet ? '(max-width: 1023px) 10.5rem, 12rem' : undefined}
+                alt={about.portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+                loading="lazy"
+                decoding="async"
+                style={portrait.placeholder ? { backgroundImage: `url(${portrait.placeholder})` } : undefined}
+              />
+              <figcaption>
+                <strong>{site.name}</strong>
+                <span>{site.role}</span>
+              </figcaption>
+            </figure>
+          )}
           <dl data-facts className="facts">
             {about.facts.map((fact) => (
               <div key={fact.label} data-fact className="fact">

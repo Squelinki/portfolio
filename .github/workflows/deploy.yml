@@ -1,7 +1,7 @@
 # Publishes the portfolio on GitHub Pages after every change (a save in Pages CMS is a commit).
-# Steps: lighter photos → content check → build → pre-rendering → deployment. If the content
-# check fails, nothing is deployed: the live site stays on its previous version, and the error
-# is written in the run's log (Actions tab).
+# Steps: lighter photos → web versions of the photos → content check → build → pre-rendering →
+# deployment → notice to Bing (IndexNow). If the content check fails, nothing is deployed: the live
+# site stays on its previous version, and the error is written in the run's log (Actions tab).
 # The site address (canonical link, sitemap, share cards) comes from the Pages settings at each run:
 # after a change of custom domain, enforce HTTPS first, then run this workflow again
 # (Actions → Publish the portfolio → Run workflow). All the actions below run on Node 24.
@@ -48,6 +48,9 @@ jobs:
           python -m pip install --quiet pillow
           python scripts/optimize-media.py public/media
 
+      - name: Web versions of the photos (sizes for each screen, blurred previews)
+        run: python scripts/web-images.py
+
       - name: Install
         run: npm install --no-audit --no-fund
 
@@ -72,3 +75,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # Tells Bing (and the other IndexNow search engines) that the page changed, so a CMS edit
+      # shows up in their results sooner. The key is public by design: it is the file
+      # public/<key>.txt. A failure here never marks the publication as failed.
+      - name: Notify Bing (IndexNow)
+        continue-on-error: true
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          INDEXNOW_KEY: 0d9b1b5da20ec240d3bb6dc8168d75b6
+        run: |
+          host=$(printf '%s' "$PAGE_URL" | sed -E 's#^https?://([^/]+).*#\1#')
+          body=$(printf '{"host":"%s","key":"%s","keyLocation":"%s%s.txt","urlList":["%s"]}' "$host" "$INDEXNOW_KEY" "$PAGE_URL" "$INDEXNOW_KEY" "$PAGE_URL")
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow pour $PAGE_URL : HTTP $code (200 ou 202 = bien reçu)"

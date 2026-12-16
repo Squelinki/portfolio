@@ -1,7 +1,8 @@
 /**
  * Last step of `npm run build`: writes the whole page into dist/index.html (search engines, AI
  * assistants and link previews read the text without running any JavaScript; React then takes
- * the page over), plus 404.html, robots.txt, sitemap.xml and site.webmanifest.
+ * the page over), plus 404.html, robots.txt, sitemap.xml (with every photo of the page, for
+ * Google Images) and site.webmanifest.
  *
  * Environment (set by GitHub Actions): SITE_URL, e.g. https://squelinki.github.io/portfolio,
  * and BASE_PATH, e.g. /portfolio.
@@ -81,18 +82,32 @@ writeFileSync(
 );
 
 // 3. robots.txt and sitemap.xml (the sitemap needs the public address: given by GitHub Actions).
+// The sitemap lists every photo of the pre-rendered page (the <img> tags), so Google Images finds
+// them all with the page they belong to.
 const robots = indexing
   ? `User-agent: *\nAllow: /\n${siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml\n` : ''}`
   : 'User-agent: *\nDisallow: /\n';
 writeFileSync(join(dist, 'robots.txt'), robots);
+let imageCount = 0;
 if (siteUrl && indexing) {
+  const origin = new URL(siteUrl).origin;
+  const images = [
+    ...new Set(
+      [...app.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)]
+        .map((match) => match[1].replace(/&amp;/g, '&'))
+        .filter((src) => !src.startsWith('data:'))
+        .map((src) => (/^https?:/.test(src) ? src : `${origin}${src.startsWith('/') ? '' : '/'}${src}`)),
+    ),
+  ];
+  imageCount = images.length;
+  const imageTags = images.map((src) => `\n    <image:image>\n      <image:loc>${escapeHtml(src)}</image:loc>\n    </image:image>`).join('');
   writeFileSync(
     join(dist, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${escapeHtml(`${siteUrl}/`)}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${today}</lastmod>${imageTags}
   </url>
 </urlset>
 `,
@@ -127,6 +142,6 @@ writeFileSync(
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
 console.log(
   `✓ Pré-rendu : ${Math.round(html.length / 1024)} Ko de HTML${siteUrl ? ` pour ${siteUrl}/` : ''}, 404.html, robots.txt${
-    siteUrl && indexing ? ', sitemap.xml' : ''
+    siteUrl && indexing ? `, sitemap.xml (${imageCount} photo${imageCount > 1 ? 's' : ''})` : ''
   }, site.webmanifest.`,
 );

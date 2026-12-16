@@ -2,13 +2,14 @@
  * Vite plugins of the portfolio.
  *
  * - siteContent(): checks content/*.json against .pages.yml before each build, serves the
- *   generated modules `virtual:media` (URL and size of every file of public/media) and
+ *   generated modules `virtual:media` (URL and size of every file of public/media, plus the web
+ *   versions of the photos listed in public/media/web/manifest.json by scripts/web-images.py) and
  *   `virtual:qr` (QR code of the LinkedIn link), and writes the <head>: title, description,
  *   social cards, canonical URL, structured data (JSON-LD) for Google, icons.
  * - singleFile(): for the preview only, inlines everything into one HTML file that opens with
  *   a double-click.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { assertContent } from './content-check.mjs';
@@ -72,16 +73,44 @@ export function qrRows(url) {
   return rows;
 }
 
+/**
+ * Web versions of the photos (written by scripts/web-images.py before the build, on GitHub).
+ * @returns {Record<string, { width: number, height: number, variants: [number, string][], placeholder: string | null }>}
+ */
+export function readPictures(root) {
+  const file = join(root, 'public', 'media', 'web', 'manifest.json');
+  if (!existsSync(file)) return {};
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
+/** Largest web version of a photo (what the page shows to search engines), or the original. */
+export const largestPicture = (pictures, path) => pictures[path]?.variants.at(-1)?.[1] ?? path;
+
 /** Name of a school without its city ("ESIEA, Ivry-sur-Seine" → "ESIEA"). */
 const schoolName = (school) => String(school).split(',')[0].trim();
 
 /** schema.org data for Google: a profile page about a person. */
-export function structuredData({ content, siteUrl, buildDate }) {
+export function structuredData({ content, siteUrl, buildDate, pictures = {} }) {
   const site = content['content/site.json'];
+  const about = content['content/about.json'];
   const education = content['content/education.json'];
   const skills = content['content/skills.json'];
   const page = siteUrl ? `${siteUrl}/` : undefined;
   const absolute = (path) => (siteUrl && path ? `${siteUrl}${path}` : undefined);
+  const portraitUrl = absolute(largestPicture(pictures, site.portrait));
+  const portraitSize = pictures[site.portrait];
+  const portrait = portraitUrl && {
+    '@type': 'ImageObject',
+    '@id': `${page}#portrait`,
+    url: portraitUrl,
+    contentUrl: portraitUrl,
+    ...(portraitSize ? { width: portraitSize.width, height: portraitSize.height } : {}),
+    caption: about?.portrait?.alt || site.name,
+  };
   const schools = [...new Set([education.degree.school, ...education.earlier.map((item) => item.school)].map(schoolName))];
   const person = {
     '@type': 'Person',
@@ -92,7 +121,7 @@ export function structuredData({ content, siteUrl, buildDate }) {
     jobTitle: site.role,
     description: site.seo.description,
     url: page,
-    image: absolute(site.portrait),
+    image: portrait || undefined,
     worksFor: { '@type': 'Organization', name: site.company },
     address: { '@type': 'PostalAddress', addressLocality: site.city },
     alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })),
@@ -111,6 +140,7 @@ export function structuredData({ content, siteUrl, buildDate }) {
       inLanguage: 'en',
       dateModified: buildDate,
       mainEntity: { '@id': person['@id'] },
+      ...(portrait ? { primaryImageOfPage: { '@id': portrait['@id'] } } : {}),
     },
     person,
   ];
@@ -125,21 +155,30 @@ export function structuredData({ content, siteUrl, buildDate }) {
 export function siteContent({ root, preview, siteUrl = '', base }) {
   let content = {};
   let media = new Set();
+  let pictures = {};
   const load = () => {
     const result = assertContent(root);
     content = result.data;
     media = mediaPaths(content);
+    pictures = readPictures(root);
     return result;
   };
 
   const mediaModule = () => {
     const sizes = {};
     const inline = {};
+    const webVersions = {};
     for (const path of [...media].sort()) {
       const file = join(root, 'public', path);
       if (IMAGE.test(path)) {
         const size = imageSize(file);
         if (size) sizes[path] = [size.width, size.height];
+      }
+      // Web versions (not in the single-file preview, which inlines the originals).
+      const picture = !preview && pictures[path];
+      if (picture?.variants?.length) {
+        sizes[path] = [picture.width, picture.height];
+        webVersions[path] = { variants: picture.variants, placeholder: picture.placeholder ?? null };
       }
       if (preview) {
         const mime = MIME[path.split('.').pop().toLowerCase()] ?? 'application/octet-stream';
@@ -150,14 +189,28 @@ export function siteContent({ root, preview, siteUrl = '', base }) {
       `const base = import.meta.env.BASE_URL;`,
       `const sizes = ${JSON.stringify(sizes)};`,
       `const inline = ${JSON.stringify(inline)};`,
+      `const web = ${JSON.stringify(webVersions)};`,
+      `const url = (path) => base + path.replace(/^\\//, '');`,
       `export function media(path) {`,
       `  if (!path) return '';`,
       `  if (/^(https?:|data:|blob:)/.test(path)) return path;`,
-      `  return inline[path] ?? base + path.replace(/^\\//, '');`,
+      `  return inline[path] ?? url(path);`,
       `}`,
       `export function mediaSize(path) {`,
       `  const size = path ? sizes[path] : undefined;`,
       `  return size ? { width: size[0], height: size[1] } : undefined;`,
+      `}`,
+      `export function picture(path) {`,
+      `  const size = mediaSize(path) ?? { width: 1080, height: 720 };`,
+      `  const entry = path ? web[path] : undefined;`,
+      `  if (!entry) return { src: media(path), srcSet: undefined, placeholder: undefined, ...size };`,
+      `  const variants = entry.variants;`,
+      `  return {`,
+      `    src: url(variants[variants.length - 1][1]),`,
+      `    srcSet: variants.map(([w, file]) => url(file) + ' ' + w + 'w').join(', '),`,
+      `    placeholder: entry.placeholder ?? undefined,`,
+      `    ...size,`,
+      `  };`,
       `}`,
     ].join('\n');
   };
@@ -210,7 +263,7 @@ export function siteContent({ root, preview, siteUrl = '', base }) {
       tags.push(`<link rel="manifest" href="${base}site.webmanifest" />`);
     }
     tags.push(`<link rel="preconnect" href="https://cdn.jsdelivr.net" />`);
-    const data = structuredData({ content, siteUrl, buildDate: new Date().toISOString().slice(0, 10) });
+    const data = structuredData({ content, siteUrl, buildDate: new Date().toISOString().slice(0, 10), pictures });
     tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
     return tags.join('\n    ');
   };

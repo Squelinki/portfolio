@@ -28,6 +28,10 @@
       "value": "Azure, AWS and Google Ads"
     }
   ],
+  "portrait": {
+    "show": true,
+    "alt": "Portrait of Samy Thiam, smiling, wearing glasses, a navy half-zip jumper, a white shirt and a striped tie."
+  },
   "boardTitle": "By the numbers",
   "stats": [
     {

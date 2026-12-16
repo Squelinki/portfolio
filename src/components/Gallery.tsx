@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { media, mediaSize } from 'virtual:media';
+import { picture } from 'virtual:media';
 import { gallery } from '../content';
 import { useReducedMotion } from '../lib/media';
 import { subscribeScroll } from '../lib/scroll';
@@ -7,8 +7,22 @@ import { SectionHead } from './SlotChip';
 
 const items = gallery.items;
 const COUNT = items.length;
-/** Pixel size of each photo, read from the files at build time (3:2 if unknown). */
-const sizes = items.map((item) => mediaSize(item.image) ?? { width: 1080, height: 720 });
+/** Each photo with its web versions (srcSet), its pixel size (3:2 if unknown) and its tiny preview. */
+const pictures = items.map((item) => picture(item.image));
+const sizes = pictures.map(({ width, height }) => ({ width, height }));
+/**
+ * On-screen width of a wheel photo, so the browser downloads the right file. The cards are
+ * clamp(12.5rem, 21vw, 20rem) high: 200 px up to a 952 px wide window, 21vw up to 1524 px, then 320 px.
+ */
+const ringSizes = (ratio: number) =>
+  `(max-width: 952px) ${Math.round(200 * ratio)}px, (max-width: 1524px) ${(21 * ratio).toFixed(1)}vw, ${Math.round(320 * ratio)}px`;
+const GRID_SIZES = '(max-width: 640px) 92vw, 26rem';
+const VIEWER_SIZES = '(max-width: 1250px) 92vw, 1152px';
+/** Blurred preview behind a photo while it arrives (hidden by the photo once it is there). */
+const previewStyle = (index: number) => {
+  const preview = pictures[index].placeholder;
+  return preview ? { backgroundImage: `url(${preview})` } : undefined;
+};
 const pad = (value: number) => String(value).padStart(2, '0');
 const tagOf = (event: string) => event.split(' · ')[0];
 
@@ -43,7 +57,10 @@ export function Gallery() {
   const [paused, setPaused] = useState(false);
   const [viewing, setViewing] = useState<number | null>(null);
   const [coarse, setCoarse] = useState(false);
+  /** The photos load ahead of time once the section is near (see below). */
+  const [eager, setEager] = useState(false);
 
+  const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
@@ -74,6 +91,36 @@ export function Gallery() {
   useEffect(() => {
     setCoarse(window.matchMedia('(hover: none)').matches);
   }, []);
+
+  // The photos start loading when the section is still two and a half screens away, and are
+  // decoded ahead too: whatever the scrolling speed, none of them is still on its way when the
+  // wheel turns it to the front.
+  useEffect(() => {
+    const el = section.current;
+    if (!el || eager) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setEager(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEager(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '250% 0px 250% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [eager]);
+
+  useEffect(() => {
+    if (!eager) return;
+    section.current?.querySelectorAll<HTMLImageElement>('.ring-front img, .photo-grid-item img').forEach((img) => {
+      img.decode?.().catch(() => undefined);
+    });
+  }, [eager, reduced]);
 
   useEffect(() => {
     motion.current.paused = paused;
@@ -385,7 +432,7 @@ export function Gallery() {
   const shown = viewing === null ? null : items[viewing];
 
   return (
-    <section id="photos" className="section gallery" aria-labelledby="photos-title">
+    <section ref={section} id="photos" className="section gallery" aria-labelledby="photos-title">
       <div className="gallery-glow" aria-hidden="true" />
       <div className="shell gallery-head">
         <SectionHead slot={gallery.slot} id="photos-title">
@@ -400,11 +447,21 @@ export function Gallery() {
       {reduced ? (
         <ul className="shell photo-grid">
           {items.map((item, index) => {
-            const size = sizes[index];
+            const pic = pictures[index];
             return (
               <li key={`${item.image}-${index}`}>
                 <button type="button" className="photo-grid-item" onClick={() => onCardClick(index)}>
-                  <img src={media(item.image)} alt={item.alt} width={size.width} height={size.height} loading="lazy" decoding="async" />
+                  <img
+                    src={pic.src}
+                    srcSet={pic.srcSet}
+                    sizes={pic.srcSet ? GRID_SIZES : undefined}
+                    alt={item.alt}
+                    width={pic.width}
+                    height={pic.height}
+                    loading={eager ? 'eager' : 'lazy'}
+                    decoding="async"
+                    style={previewStyle(index)}
+                  />
                   <span className="photo-grid-caption">
                     <small>{item.event}</small>
                     {item.caption}
@@ -433,7 +490,7 @@ export function Gallery() {
             <div className="ring-floor" aria-hidden="true" />
             <div ref={ring} className="ring">
               {items.map((item, index) => {
-                const size = sizes[index];
+                const pic = pictures[index];
                 return (
                   <button
                     key={`${item.image}-${index}`}
@@ -452,7 +509,18 @@ export function Gallery() {
                   >
                     <span className="ring-face ring-front">
                       {/* The button's label is what screen readers announce; the alt text is for search engines. */}
-                      <img src={media(item.image)} alt={item.alt} width={size.width} height={size.height} loading="lazy" decoding="async" draggable={false} />
+                      <img
+                        src={pic.src}
+                        srcSet={pic.srcSet}
+                        sizes={pic.srcSet ? ringSizes(pic.width / pic.height) : undefined}
+                        alt={item.alt}
+                        width={pic.width}
+                        height={pic.height}
+                        loading={eager ? 'eager' : 'lazy'}
+                        decoding="async"
+                        draggable={false}
+                        style={previewStyle(index)}
+                      />
                       <span className="ring-tag">{tagOf(item.event)}</span>
                       <span className="ring-zoom" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="16" height="16">
@@ -530,10 +598,13 @@ export function Gallery() {
             <figure className="lightbox-figure">
               <img
                 key={`${shown.image}-${viewing}`}
-                src={media(shown.image)}
+                src={pictures[viewing].src}
+                srcSet={pictures[viewing].srcSet}
+                sizes={pictures[viewing].srcSet ? VIEWER_SIZES : undefined}
                 alt={shown.alt}
                 width={sizes[viewing].width}
                 height={sizes[viewing].height}
+                style={previewStyle(viewing)}
               />
               <figcaption id="lightbox-caption">
                 <small>{shown.event}</small>

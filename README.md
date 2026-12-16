@@ -1,4 +1,4 @@
-# Portfolio de Samy Thiam · code source (v10)
+# Portfolio de Samy Thiam · code source (v11)
 
 Site personnel d'une seule page, en anglais, pensé comme le site d'un événement dont je serais
 la tête d'affiche : chaque section est un créneau du programme (09:00 Doors open, 09:30 Opening
@@ -6,20 +6,20 @@ keynote, 11:00 Featured sessions…). Charte de mon CV et de mon LinkedIn : mari
 bleu → violet → corail, Rubik pour les titres, Noto Sans pour le texte.
 
 En ligne sur **https://samythiam.com**. Tout le contenu se modifie dans un CMS (Pages CMS,
-raccourci **https://samythiam.com/admin**), le site se publie tout seul sur GitHub Pages après
-chaque modification, et il est préparé pour le référencement (page pré-rendue, balises Google et
-LinkedIn, données structurées, sitemap).
+**https://app.pagescms.org**), le site se publie tout seul sur GitHub Pages après chaque
+modification, et il est préparé pour le référencement (page pré-rendue, balises Google et
+LinkedIn, données structurées, sitemap avec les photos).
 
 ## 1. Modifier le site : le CMS
 
 Le contenu est rangé dans `content/` (un fichier par section) et les photos et vidéos dans
 `public/media/`. On ne touche pas à ces fichiers à la main : on passe par **Pages CMS**.
 
-1. Ouvre **https://samythiam.com/admin** (raccourci vers https://app.pagescms.org) et connecte-toi
-   avec GitHub (compte `Squelinki`).
-2. La première fois seulement : installe l'application GitHub **Pages CMS** sur ton compte
-   (https://github.com/apps/pages-cms/installations/new), avec « Only select repositories » →
-   `portfolio`. Le dépôt s'ouvre ensuite directement.
+1. Ouvre **https://app.pagescms.org**, connecte-toi et choisis `Squelinki/portfolio`.
+2. L'application GitHub **Pages CMS** est installée sur le compte `Squelinki`, avec accès à
+   `portfolio` (« Only select repositories »). Si un jour tu changes ce réglage
+   (https://github.com/settings/installations → Pages CMS → Configure), garde cochés tous les
+   dépôts qui s'en servent.
 3. À gauche : **Réglages** (identité, référencement, menu) et **Sections de la page** (de
    « 1 · Accueil » à « 15 · Texte du badge 3D »). Chaque champ a un nom en français et une aide.
 4. **Enregistrer** = publier : le site en ligne est mis à jour environ deux minutes plus tard
@@ -28,16 +28,25 @@ Le contenu est rangé dans `content/` (un fichier par section) et les photos et 
 Bon à savoir :
 
 - mets des `*astérisques*` autour des mots à surligner dans le dégradé ;
-- **photos de la roue** : section « 7 · Photos », bouton d'ajout, puis « Photo » → envoyer un
-  fichier (JPG, PNG ou WebP). Les photos de téléphone sont réduites automatiquement à la
-  publication (1800 px max, position GPS et date retirées) ; l'original reste dans le dépôt.
-  Remplis toujours « Description de la photo » : c'est ce que Google lit ;
+- **photos de la roue** : section « 7 · Photos », de 3 à 24 photos, dans l'ordre de la liste
+  (on les glisse pour changer l'ordre). Bouton d'ajout, puis « Photo » → envoyer un fichier : JPG,
+  PNG ou WebP, de n'importe quelle taille, horizontal ou vertical (photo d'iPhone en HEIC : l'exporter
+  d'abord en JPEG). À la publication, le site en fait des versions WebP légères (480 à 1600 px de
+  large) et un aperçu flou affiché pendant le chargement ; chaque écran ne télécharge que la taille
+  dont il a besoin, et les photos se chargent avant que la roue arrive à l'écran ;
+- **pour Google Images** : nomme le fichier avec quelques mots qui décrivent la photo
+  (`samy-thiam-vivatech-2026.jpg`) et, dans « Description de la photo », écris ton nom en entier
+  quand tu es dessus (« Samy Thiam presents… ») ;
+- **position GPS** : elle est retirée des photos du site, mais le fichier envoyé reste tel quel
+  dans le dépôt GitHub, qui est public. Retire-la avant l'envoi si la photo a été prise chez toi
+  (avec un outil qui retire les métadonnées, ou Options → Position au moment du partage sur iPhone) ;
 - **vidéos** (section 12) : MP4 courts, lus sans le son. Seule la vidéo 2 (France Bleu) s'écoute,
   quand le visiteur appuie sur « Hear the France Bleu clip » : elle repart du début, passe une fois
   avec le son, puis redevient muette. Une vidéo envoyée par le CMS est publiée telle quelle :
   prépare-la d'abord avec `scripts/make-videos.sh` (taille, métadonnées retirées) ;
-- **masquer sans supprimer** : « Afficher la section » (Reviews) et « Afficher les vidéos »
-  (Francofolies) ; le lien vers les vidéos depuis la tournée disparaît avec elles ;
+- **masquer sans supprimer** : « Afficher la section » (Reviews), « Afficher les vidéos »
+  (Francofolies ; le lien vers les vidéos depuis la tournée disparaît avec elles) et « Afficher le
+  portrait » (About ; mieux vaut le garder pour Google Images) ;
 - **le QR code** au dos du badge suit tout seul le lien LinkedIn des Réglages ;
 - **filet de sécurité** : avant chaque publication, un contrôle compare le contenu au schéma du
   CMS (texte obligatoire vidé, photo introuvable, choix invalide…). En cas d'erreur, rien n'est
@@ -84,12 +93,19 @@ Déjà fait dans le site :
   aperçus de liens ; le site s'anime ensuite comme avant ;
 - **titre et description** pour Google, réglables dans « Identité et référencement » ;
 - **carte de partage** (LinkedIn, WhatsApp, X…) : image 1200 × 630 aux couleurs du CV
-  (`public/media/site/og-image.jpg`, remplaçable dans le CMS) ;
+  (`public/media/site/samy-thiam-portfolio.jpg`, remplaçable dans le CMS) ;
 - **données structurées** schema.org : page de profil, personne (poste, entreprise, écoles,
-  langues, compétences, certifications, lien LinkedIn) ;
+  langues, compétences, certifications, lien LinkedIn) et son portrait ;
+- **photos pour Google Images** : le portrait est une vraie image de la page (section About, texte
+  « Portrait of Samy Thiam ») et plus seulement la texture du badge 3D, que Google ne voit pas ; les
+  photos où je suis portent mon nom dans leur description et dans leur nom de fichier
+  (`samy-thiam-…`) ; le `sitemap.xml` liste toutes les photos de la page ; la balise robots autorise
+  les grands aperçus d'images ;
+- **Bing** est prévenu à chaque publication (IndexNow, étape « Notify Bing » de l'onglet Actions ;
+  la clé est le fichier public `public/0d9b1b5da20ec240d3bb6dc8168d75b6.txt`, à laisser en place) ;
 - adresse canonique, `sitemap.xml`, `robots.txt`, icônes (onglet, iPhone, Android), page 404 ;
 - performances : la 3D (Three.js) se charge à part, après l'affichage ; polices préchargées ;
-  photos et vidéos chargées seulement quand on s'en approche.
+  photos en WebP à la bonne taille pour chaque écran ; vidéos chargées quand on s'en approche.
 
 À faire une fois le site sur son adresse :
 
@@ -106,8 +122,10 @@ Déjà fait dans le site :
    section Sélection), ton CV, ta signature d'e-mail. Après le premier partage sur LinkedIn,
    https://www.linkedin.com/post-inspector/ rafraîchit l'aperçu si besoin.
 
-Google met de quelques jours à quelques semaines à indexer un nouveau site ; personne ne peut
-garantir une position, mais une recherche sur ton nom devrait le faire remonter.
+Google met de quelques jours à quelques semaines à indexer un nouveau site, et ses photos encore un
+peu plus. Personne ne peut garantir une position ni que les photos sortent en premier, mais une
+recherche sur ton nom devrait faire remonter le site et ses photos ; les liens depuis LinkedIn et
+ton CV sont ce qui accélère le plus.
 
 ## 4. Règles pour un site public
 
@@ -122,10 +140,11 @@ garantir une position, mais une recherche sur ton nom devrait le faire remonter.
 
 - **Accueil** : fond marine animé comme le bandeau du CV, mon nom, et mon badge d'accès en 3D
   (Three.js) qu'on attrape et qu'on lance ; un clic le retourne (QR code vers LinkedIn au dos).
-- **About**, **Six tracks** (mes six métiers : demand gen & e-mail, web & SEO, contenu, événements,
+- **About** (avec mon portrait en badge, masquable dans le CMS), **Six tracks** (mes six métiers : demand gen & e-mail, web & SEO, contenu, événements,
   data, IA & tech), **How I work**.
 - **Selected work** : 8 réalisations en billets, défilement horizontal sur ordinateur.
-- **Photos** : 11 photos sur une roue 3D qui ne s'arrête plus sous la souris. On l'attrape et on la
+- **Photos** : 11 photos (jusqu'à 24) sur une roue 3D qui ne s'arrête plus sous la souris. Elles se
+  chargent quand la section est encore à deux écrans et demi, avec un aperçu flou en attendant. On l'attrape et on la
   lance dans n'importe quel sens (elle continue dans ce sens en ralentissant), un glissement vertical
   à la souris l'incline puis elle revient, un glissement à deux doigts sur le pavé tactile la fait
   aussi tourner, au doigt sur téléphone. Clic : la photo s'ouvre en grand. Clavier : flèches ;
@@ -156,15 +175,19 @@ npm run build:preview  # aperçu en un seul fichier : dist-preview/index.html
   `hero`, `about`… comme avant) ; `.pages.yml` : le schéma du CMS (chaque clé y est décrite,
   `npm run check` le vérifie, sinon le CMS effacerait les clés inconnues) ;
 - `scripts/vite-site.mjs` : contrôle du contenu, modules générés `virtual:media` (adresse et taille
-  de chaque média) et `virtual:qr`, balises du `<head>` et données structurées ; aperçu en un fichier ;
-- `scripts/prerender.mjs` : pré-rendu React (`src/entry-server.tsx`), 404, robots, sitemap,
-  manifeste ; le navigateur reprend la page (`hydrateRoot` dans `src/main.tsx`) ;
-- `scripts/optimize-media.py` : allègement des photos sur GitHub (Pillow) ;
-- `.github/workflows/deploy.yml` : photos → contrôle → build → pré-rendu → GitHub Pages ;
+  de chaque média, `picture()` pour les versions web) et `virtual:qr`, balises du `<head>` et données
+  structurées ; aperçu en un fichier ;
+- `scripts/prerender.mjs` : pré-rendu React (`src/entry-server.tsx`), 404, robots, sitemap (avec les
+  photos de la page), manifeste ; le navigateur reprend la page (`hydrateRoot` dans `src/main.tsx`) ;
+- `scripts/optimize-media.py` : allègement des originaux sur GitHub (Pillow) ;
+- `scripts/web-images.py` : versions WebP 480 à 1600 px, aperçus flous et
+  `public/media/web/manifest.json` (dossier généré, ignoré par git). Sans lui, le site affiche les
+  originaux. En local : `python3 scripts/web-images.py` avant `npm run build` ;
+- `.github/workflows/deploy.yml` : photos → versions web → contrôle → build → pré-rendu → GitHub
+  Pages → IndexNow ;
 - `scripts/make-photos.py` et `scripts/make-videos.sh` : préparation soignée de photos (3:2) et
   des deux vidéos à partir des originaux (sans métadonnées ; le son est gardé pour France Bleu
   seulement) ;
-- `public/admin/index.html` : le raccourci `/admin` vers Pages CMS (non indexé) ;
 - badge 3D : `src/three/` ; Paris la nuit : `src/lib/skyline.ts` ; couleurs et polices : `@theme`
   en haut de `src/index.css`, licences des polices dans `src/assets/fonts/FONTS.md`.
 

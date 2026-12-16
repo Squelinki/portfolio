@@ -1,10 +1,9 @@
 # Pages CMS (https://pagescms.org): the editing interface of the portfolio.
-# Open https://samythiam.com/admin (a shortcut to https://app.pagescms.org/Squelinki/portfolio/main),
-# sign in with GitHub, and every section of the site appears in the sidebar. The Pages CMS GitHub
-# App must be installed once on the account, for this repository only. Saving creates a commit,
-# and GitHub Actions publishes the site again (about two minutes). Every key of content/*.json is
-# described below: `npm run check` (run by the build) compares the two, so keep them in sync if
-# you add a field in the code.
+# Open https://app.pagescms.org, sign in and choose Squelinki/portfolio: every section of the site
+# appears in the sidebar. The Pages CMS GitHub App must be installed on the account, with access to
+# this repository. Saving creates a commit, and GitHub Actions publishes the site again (about two
+# minutes). Every key of content/*.json is described below: `npm run check` (run by the build)
+# compares the two, so keep them in sync if you add a field in the code.
 
 media:
   - name: photos
@@ -144,10 +143,10 @@ content:
             pattern: { regex: '^https://', message: 'Le lien doit commencer par https://' }
           - { name: linkedinLabel, label: LinkedIn (texte affiché), type: string, required: true }
           - name: portrait
-            label: Photo du badge 3D
+            label: Portrait (badge 3D et section About)
             type: image
             required: true
-            description: Portrait vertical, environ 720 × 900 px.
+            description: 'Portrait vertical, au moins 720 × 900 px. Garde « samy-thiam » dans le nom du fichier : Google lit aussi le nom des images.'
             options: { media: site }
           - name: seo
             label: Référencement (Google, LinkedIn…)
@@ -271,6 +270,13 @@ content:
             fields:
               - { name: label, label: Intitulé, type: string, required: true }
               - { name: value, label: Valeur, type: string, required: true }
+          - name: portrait
+            label: Portrait sous le titre
+            type: object
+            description: 'La photo est celle du badge (Réglages > Portrait). C’est la seule photo de toi que Google peut relier directement à ton nom : garde-la affichée pour sortir dans Google Images.'
+            fields:
+              - { name: show, label: Afficher le portrait, type: boolean }
+              - { name: alt, label: Description du portrait, type: text, required: true, description: 'Pour Google et les lecteurs d’écran. Commence par « Portrait of Samy Thiam ».' }
           - { name: boardTitle, label: Titre du tableau des chiffres, type: string, required: true }
           - name: stats
             label: Chiffres clés
@@ -386,6 +392,7 @@ content:
           - { name: counter, label: Mot « Photo » du compteur, type: string, required: true }
           - name: items
             label: Photos de la roue
+            description: 'De 3 à 24 photos, dans l’ordre de la roue (glisse-les pour changer l’ordre). Pour en ajouter une : bouton d’ajout sous la liste, puis choisis ou envoie le fichier.'
             type: object
             list: { min: 3, max: 24, collapsible: { collapsed: true, summary: '{fields.caption}' } }
             fields:
@@ -393,11 +400,11 @@ content:
                 label: Photo
                 type: image
                 required: true
-                description: 'JPG, PNG ou WebP. Les photos lourdes sont réduites automatiquement à la mise en ligne.'
+                description: 'JPG, PNG ou WebP, de n’importe quelle taille, horizontale ou verticale : le site en fait des versions légères à la mise en ligne. Nomme le fichier avec quelques mots qui décrivent la photo (par exemple samy-thiam-vivatech-2026.jpg) : Google lit aussi le nom des images. Photo d’iPhone en HEIC : exporte-la d’abord en JPEG. La position GPS est retirée sur le site, mais le fichier envoyé reste tel quel dans le dépôt GitHub public : retire-la avant l’envoi si la photo a été prise chez toi.'
                 options: { media: photos }
               - { name: caption, label: Légende, type: string, required: true }
               - { name: event, label: Événement · lieu, type: string, required: true, description: 'La partie avant « · » devient l’étiquette posée sur la photo.' }
-              - { name: alt, label: Description de la photo, type: text, required: true, description: 'Ce que montre la photo, pour Google et les lecteurs d’écran.' }
+              - { name: alt, label: Description de la photo, type: text, required: true, description: 'Ce que montre la photo, en anglais, pour Google et les lecteurs d’écran. Si tu es sur la photo, écris ton nom en entier (Samy Thiam) : c’est ce qui la fait sortir quand on cherche ton nom.' }
 
       - name: experience
         label: 8 · Experience (la tournée)
