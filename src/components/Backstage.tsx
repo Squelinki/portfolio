@@ -37,23 +37,33 @@ async function toPlayableUrl(source: string): Promise<{ url: string; created: bo
   }
 }
 
-function PlayPauseIcon({ playing }: { playing: boolean }) {
-  return playing ? (
+function SoundIcon({ on }: { on: boolean }) {
+  return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
-      <rect x="3" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" />
-      <rect x="9.4" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4 2.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L5.2 1.9A.8.8 0 0 0 4 2.6z" fill="currentColor" />
+      <path d="M2.2 5.6h2.4L8.1 2.8a.6.6 0 0 1 1 .47v9.46a.6.6 0 0 1-1 .47L4.6 10.4H2.2a.7.7 0 0 1-.7-.7V6.3a.7.7 0 0 1 .7-.7z" fill="currentColor" />
+      {on ? (
+        <path
+          d="M11.1 5.4a3.6 3.6 0 0 1 0 5.2M12.9 3.6a6.2 6.2 0 0 1 0 8.8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      ) : (
+        <path d="M11.2 6.2l3.4 3.6M14.6 6.2l-3.4 3.6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      )}
     </svg>
   );
 }
 
 /**
  * "Backstage at Les Francofolies": a stage screen and a phone playing two short clips, assembled in 3D
- * by the scroll (--p) and tilted by the mouse. The clips are silent (no sound track at all), play
- * while the reel is on screen, can be paused, and never autoplay with reduced motion.
+ * by the scroll (--p) and tilted by the mouse. The clips play muted while the reel is on screen and
+ * never autoplay with reduced motion. There is no visible play/pause button: a click on the clips
+ * pauses or restarts them, and keyboard users get a button that only shows when it has the focus
+ * (moving content must stay pausable). The stage clip has no sound track; the France Bleu clip has
+ * one, heard only after the visitor presses the sound button: it then restarts from the beginning,
+ * plays once with sound and goes back to its silent loop. Leaving the reel mutes it.
  */
 export function Backstage() {
   const stage = useRef<HTMLDivElement>(null);
@@ -66,6 +76,8 @@ export function Backstage() {
   const [paused, setPaused] = useState<boolean | null>(null);
   // A browser that cannot decode the clips keeps the posters, without the buttons.
   const [failed, setFailed] = useState(false);
+  // Sound of the France Bleu clip: off until the visitor asks for it.
+  const [soundOn, setSoundOn] = useState(false);
 
   useScrollProgress(stage, { start: 1, end: 0.3 });
   useTilt(stage, 5);
@@ -131,6 +143,17 @@ export function Backstage() {
     });
   }, [shouldPlay, sources]);
 
+  // Scrolling away from the reel mutes the France Bleu clip again.
+  useEffect(() => {
+    if (!visible) setSoundOn(false);
+  }, [visible]);
+
+  // The muted property follows the state (React only sets it as a property, so it is mirrored here).
+  useEffect(() => {
+    const video = radioVideo.current;
+    if (video) video.muted = !soundOn;
+  }, [soundOn, sources]);
+
   // The handler also acts on the videos directly, inside the click, for browsers that only
   // accept play() during a user gesture.
   const togglePlay = () => {
@@ -143,8 +166,33 @@ export function Backstage() {
     });
   };
 
+  // Sound on: the clip restarts from the beginning with its sound, inside the click (browsers only
+  // allow sound after a gesture), and the clips start if they were paused. Sound off: muted again.
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    const video = radioVideo.current;
+    if (next && !running) setPaused(false);
+    if (!video || !video.currentSrc) return;
+    video.muted = !next;
+    if (!next) return;
+    video.currentTime = 0;
+    video.play().catch(() => undefined);
+    if (!running && stageVideo.current?.currentSrc) stageVideo.current.play().catch(() => undefined);
+  };
+
+  // Heard once with its sound: back to the silent loop.
+  const onRadioEnded = () => {
+    setSoundOn(false);
+    const video = radioVideo.current;
+    if (!video) return;
+    video.muted = true;
+    video.currentTime = 0;
+    if (shouldPlay) video.play().catch(() => undefined);
+  };
+
   return (
-    <div id="reel" className="reel" data-playing={shouldPlay ? 'true' : 'false'}>
+    <div id="reel" className="reel" data-playing={shouldPlay ? 'true' : 'false'} data-sound={soundOn && shouldPlay ? 'true' : 'false'}>
       <div className="reel-copy" data-reveal>
         <p className="reel-kicker">{reel.kicker}</p>
         <h3 className="reel-title">{withAccent(reel.title)}</h3>
@@ -163,14 +211,30 @@ export function Backstage() {
           ))}
         </ol>
         {!failed && (
-          <button type="button" className="reel-toggle" onClick={togglePlay} aria-controls="reel-stage">
-            <PlayPauseIcon playing={running} />
-            {running ? reel.pause : reel.play}
-          </button>
+          <div className="reel-controls">
+            <button type="button" className="reel-toggle reel-keyboard-only" onClick={togglePlay} aria-controls="reel-stage">
+              {running ? reel.pause : reel.play}
+            </button>
+            <button
+              type="button"
+              className="reel-toggle reel-sound"
+              onClick={toggleSound}
+              aria-controls="reel-stage"
+              aria-pressed={soundOn}
+            >
+              <SoundIcon on={soundOn} />
+              {soundOn ? reel.soundOff : reel.soundOn}
+            </button>
+          </div>
         )}
       </div>
 
-      <div ref={stage} id="reel-stage" className="reel-stage">
+      <div
+        ref={stage}
+        id="reel-stage"
+        className={failed ? 'reel-stage' : 'reel-stage is-clickable'}
+        onClick={failed ? undefined : togglePlay}
+      >
         <div className="reel-rig">
           <div className="reel-screen">
             <div className="reel-glass">
@@ -215,8 +279,9 @@ export function Backstage() {
                   className="reel-video"
                   src={sources?.radio}
                   poster={radioPoster}
-                  muted
-                  loop
+                  muted={!soundOn}
+                  loop={!soundOn}
+                  onEnded={onRadioEnded}
                   playsInline
                   preload="auto"
                   disablePictureInPicture

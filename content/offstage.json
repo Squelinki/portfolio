@@ -29,7 +29,9 @@
     "onAir": "On air",
     "band": "STAFF · EVENT COMMS · LES FRANCOFOLIES · LA ROCHELLE · STAFF · EVENT COMMS",
     "play": "Play the clips",
-    "pause": "Pause the clips"
+    "pause": "Pause the clips",
+    "soundOn": "Hear the France Bleu clip",
+    "soundOff": "Turn the sound off"
   },
   "items": [
     {

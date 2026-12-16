@@ -1,8 +1,10 @@
 # Pages CMS (https://pagescms.org): the editing interface of the portfolio.
-# Open https://app.pagescms.org, sign in with GitHub and pick this repository: every section of the
-# site appears in the sidebar. Saving creates a commit, and GitHub Actions publishes the site again
-# (about two minutes). Every key of content/*.json is described below: `npm run check` (run by the
-# build) compares the two, so keep them in sync if you add a field in the code.
+# Open https://samythiam.com/admin (a shortcut to https://app.pagescms.org/Squelinki/portfolio/main),
+# sign in with GitHub, and every section of the site appears in the sidebar. The Pages CMS GitHub
+# App must be installed once on the account, for this repository only. Saving creates a commit,
+# and GitHub Actions publishes the site again (about two minutes). Every key of content/*.json is
+# described below: `npm run check` (run by the build) compares the two, so keep them in sync if
+# you add a field in the code.
 
 media:
   - name: photos
@@ -96,7 +98,7 @@ components:
         label: Vidéo
         type: file
         required: true
-        description: 'MP4 court (10 à 15 s, moins de 10 Mo). Elle est toujours lue sans le son sur le site.'
+        description: 'MP4 court (10 à 15 s, moins de 10 Mo). Lue sans le son ; seule la vidéo 2 (France Bleu) s’écoute, quand le visiteur appuie sur le bouton son.'
         options: { media: videos, extensions: [mp4, webm] }
       - name: poster
         label: Image d’attente
@@ -395,7 +397,7 @@ content:
                 options: { media: photos }
               - { name: caption, label: Légende, type: string, required: true }
               - { name: event, label: Événement · lieu, type: string, required: true, description: 'La partie avant « · » devient l’étiquette posée sur la photo.' }
-              - { name: alt, label: Description de la photo, type: text, required: true, description: Ce que montre la photo, pour Google et les lecteurs d’écran. }
+              - { name: alt, label: Description de la photo, type: text, required: true, description: 'Ce que montre la photo, pour Google et les lecteurs d’écran.' }
 
       - name: experience
         label: 8 · Experience (la tournée)
@@ -557,7 +559,7 @@ content:
             list: { collapsible: { collapsed: true, summary: '{fields.name}' } }
             fields:
               - { name: name, label: Nom, type: string, required: true }
-              - { name: detail, label: Détail (année, score), type: string, required: true }
+              - { name: detail, label: 'Détail (année, score)', type: string, required: true }
               - { name: tone, component: tone }
           - { name: langTitle, label: Titre des langues, type: string, required: true }
           - { name: langNote, label: Sous-titre des langues, type: string, required: true }
@@ -601,8 +603,10 @@ content:
                   - { name: radio, component: clip, label: Vidéo 2 · téléphone (vertical) }
               - { name: onAir, label: Mention « On air », type: string, required: true }
               - { name: band, label: Texte du ruban, type: string, required: true }
-              - { name: play, label: Bouton lecture, type: string, required: true }
-              - { name: pause, label: Bouton pause, type: string, required: true }
+              - { name: play, label: 'Bouton lecture (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: Un clic sur les vidéos les relance ; ce texte n’apparaît qu’au clavier. }
+              - { name: pause, label: 'Bouton pause (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: Un clic sur les vidéos les met en pause ; ce texte n’apparaît qu’au clavier. }
+              - { name: soundOn, label: Bouton son (pour écouter la vidéo France Bleu), type: string, required: true }
+              - { name: soundOff, label: Bouton son (pendant l’écoute), type: string, required: true }
           - name: items
             label: Centres d’intérêt
             type: object

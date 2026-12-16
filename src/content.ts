@@ -189,7 +189,7 @@ export interface Clip {
   meta?: string;
   tag?: string;
   alt: string;
-  /** Media paths of the clip (MP4, played muted) and of its still image. */
+  /** Media paths of the clip (MP4, played muted; the France Bleu one can be heard) and of its still image. */
   video: string;
   poster: string;
 }
@@ -325,7 +325,8 @@ export const skills = skillsJson as {
 export const offstage = offstageJson as {
   slot: Slot;
   title: string;
-  /** Backstage reel: two short clips from Les Francofolies, played muted (no sound on the site). */
+  /** Backstage reel: two short clips from Les Francofolies, played muted; the visitor can turn on the
+   *  sound of the France Bleu clip (the stage clip has none). */
   reel: {
     /** false hides the reel (and the link to it from the tour). */
     show: boolean;
@@ -337,6 +338,9 @@ export const offstage = offstageJson as {
     band: string;
     play: string;
     pause: string;
+    /** Sound button of the France Bleu clip, while muted and while the sound plays. */
+    soundOn: string;
+    soundOff: string;
   };
   items: { title: string; text: string; icon: OffStageIcon }[];
 };

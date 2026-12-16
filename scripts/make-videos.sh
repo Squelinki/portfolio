@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuilds the two Francofolies clips of the "Off stage" section (public/media/videos) from the
-# original files: small silent H.264 MP4s plus a poster image each. Metadata (date, phone model,
-# GPS position) and the sound are removed: the site never plays sound.
+# original files: small H.264 MP4s plus a poster image each. Metadata (date, phone model, GPS
+# position) is removed. The France Bleu clip keeps its sound (AAC, mono), which plays only when the
+# visitor presses the sound button; the stage clip stays silent.
 #
 # Usage: bash scripts/make-videos.sh <radio clip (portrait)> <stage clip (landscape)>
 # e.g.   bash scripts/make-videos.sh ~/Downloads/IMG_3709.mov ~/Downloads/MONTEE-_V1-0025.mp4
@@ -22,10 +23,13 @@ else
   stage_codec=(-c:v libopenh264 -profile:v high -coder cabac -rc_mode bitrate -b:v 900k -maxrate 1300k)
 fi
 
-# Radio clip: portrait 432 × 768, 30 fps, no sound (the France Bleu sound stays off the site).
-ffmpeg -hide_banner -v error -y -i "$radio_src" -map 0:v:0 -an \
+# Radio clip: portrait 432 × 768, 30 fps, with its sound (AAC 96 kb/s, mono): the visitor turns it
+# on with the sound button. Stream metadata goes too (only neutral handler names are written).
+ffmpeg -hide_banner -v error -y -i "$radio_src" -map 0:v:0 -map 0:a:0 \
   -vf "scale=432:768:flags=lanczos,fps=30,format=yuv420p" "${radio_codec[@]}" -g 60 \
-  -map_metadata -1 -map_chapters -1 -movflags +faststart \
+  -c:a aac -b:a 96k -ac 1 -ar 44100 \
+  -map_metadata -1 -map_metadata:s:v -1 -map_metadata:s:a -1 -map_chapters -1 \
+  -metadata:s:v handler_name=VideoHandler -metadata:s:a handler_name=SoundHandler -movflags +faststart \
   "$out/francos-radio.mp4"
 
 # Stage clip: landscape 960 × 540, 25 fps, no sound (the concert music is not ours to publish).
