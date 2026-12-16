@@ -1,0 +1,22 @@
+{
+  "slot": {
+    "time": "18:00",
+    "label": "Networking"
+  },
+  "lines": [
+    "Want to chat?",
+    "*Drop me a line.*"
+  ],
+  "text": "Whether it’s an opportunity, a campaign idea or just a good conversation about marketing, data or AI, my inbox is open.",
+  "email": "Send an email",
+  "copy": "Copy my email",
+  "copied": "Copied",
+  "linkedin": "LinkedIn",
+  "ticket": {
+    "admit": "Admit one",
+    "title": "Coffee with Samy",
+    "where": "Paris, or a video call",
+    "dress": "Dress code: come as you are",
+    "number": "Nº 0001"
+  }
+}

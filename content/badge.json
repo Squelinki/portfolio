@@ -1,0 +1,32 @@
+{
+  "pass": "ALL ACCESS",
+  "city": "PARIS · FR",
+  "number": "Nº 0001",
+  "back": {
+    "scan": "SCAN TO CONNECT",
+    "found": "IF FOUND, PLEASE RETURN TO",
+    "programme": "TODAY’S PROGRAMME",
+    "slots": [
+      {
+        "time": "09:30",
+        "label": "Opening keynote"
+      },
+      {
+        "time": "11:00",
+        "label": "Featured sessions"
+      },
+      {
+        "time": "13:00",
+        "label": "The tour"
+      },
+      {
+        "time": "14:00",
+        "label": "Masterclass"
+      },
+      {
+        "time": "18:00",
+        "label": "Networking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      Title, description, social cards, canonical URL, icons and structured data: written at
+      build time from content/site.json (scripts/vite-site.mjs).
+    -->
+    <!--site-head-->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#06122c" />
+    <script>
+      // Before the first paint: motion classes for the CSS. The hero copy waits hidden for its
+      // entrance animation (App removes js-pending; after 6 s it shows anyway, should scripts fail).
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('motion-ok', 'js-pending');
+        setTimeout(function () {
+          d.classList.remove('js-pending');
+        }, 6000);
+      })();
+    </script>
+    <!--
+      GSAP + ScrollTrigger (animations), loaded from the official jsDelivr CDN at a pinned version.
+      They must stay BEFORE the app script: the execution order depends on it.
+      Without them, the site still shows, just without the GSAP animations.
+    -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 1rem 2rem; font-family: system-ui, sans-serif; color: #0b1f45; background: #f2f5fb">
+        This portfolio is best with JavaScript turned on. You can reach Samy Thiam at samythiamdetamba@gmail.com.
+      </p>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>

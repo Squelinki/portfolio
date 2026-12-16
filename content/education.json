@@ -1,0 +1,148 @@
+{
+  "slot": {
+    "time": "14:00",
+    "label": "Masterclass"
+  },
+  "title": "Class is in session.",
+  "intro": "My double degree at Grenoble École de Management in Paris combines the Master in Management with an MSc in Digital Marketing, Data Analytics & AI, taught in English. Before that came a bachelor at GEM, an exchange in Vienna and a year of computer engineering at ESIEA, an engineering school.",
+  "degree": {
+    "school": "Grenoble École de Management",
+    "campus": "Paris campus",
+    "kicker": "Double degree",
+    "seal": "DOUBLE DEGREE · MSc + MASTER IN MANAGEMENT · GEM · ",
+    "degrees": [
+      {
+        "name": "MSc Digital Marketing, Data Analytics & AI",
+        "note": "Taught in English, with courses on consumer behaviour, digital strategy and data-driven decisions."
+      },
+      {
+        "name": "Master in Management",
+        "note": "GEM’s Grande École programme, with a general management core and a focus on technology, CSR and geopolitics."
+      }
+    ],
+    "toolsTitle": "Tools on the syllabus",
+    "tools": [
+      "Python",
+      "R",
+      "Power BI",
+      "Tableau",
+      "Google Colab"
+    ],
+    "timetableTitle": "On the timetable",
+    "timetable": [
+      {
+        "group": "Data & AI",
+        "items": [
+          {
+            "title": "Python for marketing",
+            "tag": "Python"
+          },
+          {
+            "title": "Marketing analytics",
+            "tag": "R"
+          },
+          {
+            "title": "Data visualisation for business analytics",
+            "tag": "Tableau · Power BI"
+          },
+          {
+            "title": "AI, deep learning and machine learning"
+          },
+          {
+            "title": "Experimental designs and analyses"
+          },
+          {
+            "title": "Business statistics"
+          },
+          {
+            "title": "Advanced research methods"
+          }
+        ]
+      },
+      {
+        "group": "Digital marketing",
+        "items": [
+          {
+            "title": "Digital and social media marketing"
+          },
+          {
+            "title": "Search engine marketing",
+            "tag": "SEO · SEA"
+          },
+          {
+            "title": "Programmatic advertising"
+          },
+          {
+            "title": "Customer relationship management & intelligence",
+            "tag": "CRM"
+          }
+        ]
+      },
+      {
+        "group": "Business & ethics",
+        "items": [
+          {
+            "title": "Ethics for data marketing",
+            "tag": "Regulation"
+          },
+          {
+            "title": "Corporate taxation"
+          },
+          {
+            "title": "Live business case",
+            "tag": "Partner company"
+          }
+        ]
+      }
+    ],
+    "labsTitle": "In the lab",
+    "labs": [
+      {
+        "title": "Segmenting customers",
+        "detail": "R · Descriptive analysis of the iFood case, then hierarchical clustering and k-means to find, profile and name customer segments."
+      },
+      {
+        "title": "Predicting website visits",
+        "detail": "Python in Google Colab · A guided lab on 500,000 anonymised Criteo records, with training, validation and a final test (Gemini as coding assistant), then a dashboard and a budget decision."
+      },
+      {
+        "title": "Planning a customer campaign",
+        "detail": "Python + AI · Three customer groups for Loop, an online shop, built from 5,976 purchase lines (recency, frequency, spend), then a campaign choice challenged with AI and a small test to check it."
+      },
+      {
+        "title": "Web scraping for marketing",
+        "detail": "Python · A group presentation and notebook on how scraping works, the packages behind it and what marketers can do with it."
+      },
+      {
+        "title": "Customer analytics for a retailer",
+        "detail": "Python · An individual report on FMCG customer data, with cleaning, segments and a response model to decide who to contact next."
+      },
+      {
+        "title": "Tinder on trial",
+        "detail": "Data ethics · A group presentation on how Tinder handles its users’ data, staged as a courtroom role play."
+      }
+    ]
+  },
+  "earlierTitle": "Earlier sessions",
+  "earlier": [
+    {
+      "school": "Grenoble École de Management, Paris",
+      "program": "Bachelor in Digital Business Development",
+      "kind": "Bachelor",
+      "detail": "Marketing, sales and accounting, the business basics behind digital."
+    },
+    {
+      "school": "WU Vienna University of Economics and Business",
+      "program": "Academic exchange in Vienna",
+      "kind": "Exchange",
+      "detail": "Economics, finance and entrepreneurship."
+    },
+    {
+      "school": "ESIEA, Ivry-sur-Seine",
+      "program": "Integrated preparatory class in computer engineering",
+      "kind": "Engineering school",
+      "engineering": true,
+      "detail": "Year one of ESIEA’s five-year engineering degree, in its English-taught international section, with maths, algorithms and programming, physics and electronics, and team projects. My coding basics come from here."
+    }
+  ]
+}

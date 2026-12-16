@@ -1,0 +1,23 @@
+{
+  "name": "Samy Thiam",
+  "firstName": "Samy",
+  "lastName": "Thiam",
+  "initials": "ST",
+  "role": "Field Integrated Marketing Manager",
+  "company": "Microsoft France",
+  "city": "Paris",
+  "timeZone": "Europe/Paris",
+  "email": "samythiamdetamba@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/samy-thiam",
+  "linkedinLabel": "linkedin.com/in/samy-thiam",
+  "portrait": "/media/site/portrait.webp",
+  "seo": {
+    "title": "Samy Thiam · Field Integrated Marketing Manager at Microsoft",
+    "description": "Portfolio of Samy Thiam, Field Integrated Marketing Manager at Microsoft France, previously at AWS. Demand generation, email, web, SEO, content and events.",
+    "image": "/media/site/og-image.jpg",
+    "imageAlt": "Portfolio of Samy Thiam, Field Integrated Marketing Manager at Microsoft France.",
+    "indexing": true,
+    "googleVerification": "",
+    "bingVerification": ""
+  }
+}

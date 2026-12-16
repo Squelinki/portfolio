@@ -1,0 +1,50 @@
+{
+  "slot": {
+    "time": "09:30",
+    "label": "Opening keynote"
+  },
+  "title": "About me",
+  "statement": "I like marketing where *data, tech and people* meet, in an email that lands, a page that ranks or a room that fills.",
+  "paragraphs": [
+    "I’m a field marketer in the CMO France team at Microsoft, after AWS and TeamWork Corporate. I work across the whole funnel, which means demand generation and email, websites and SEO, social media and content, and the events where customers finally meet us in person.",
+    "A few weeks after I joined, I was named France Demand Generation Champion, so every new email request for France now goes through me before EMEA approval. Before that, my email programmes at AWS reached more than a million people, and I led the creation of TeamWork’s corporate website in Chinese.",
+    "I started in computer engineering at ESIEA, then moved to business school at GEM, where I’m finishing a double degree in digital marketing, data analytics and AI. Power BI and Excel at work, R and Python in class, AI every day."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Paris, France"
+    },
+    {
+      "label": "Speaks",
+      "value": "French, English, Spanish and a little Mandarin"
+    },
+    {
+      "label": "Studied",
+      "value": "Computer engineering at ESIEA, business at GEM"
+    },
+    {
+      "label": "Certified",
+      "value": "Azure, AWS and Google Ads"
+    }
+  ],
+  "boardTitle": "By the numbers",
+  "stats": [
+    {
+      "value": "1M+",
+      "label": "email recipients reached at AWS"
+    },
+    {
+      "value": "11K+",
+      "label": "attendees at AWS Summit Paris"
+    },
+    {
+      "value": "12",
+      "label": "industries in my AWS customer references"
+    },
+    {
+      "value": "5",
+      "label": "certifications, from cloud and AI to Google Ads"
+    }
+  ]
+}

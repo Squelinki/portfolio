@@ -1,0 +1,678 @@
+# Pages CMS (https://pagescms.org): the editing interface of the portfolio.
+# Open https://app.pagescms.org, sign in with GitHub and pick this repository: every section of the
+# site appears in the sidebar. Saving creates a commit, and GitHub Actions publishes the site again
+# (about two minutes). Every key of content/*.json is described below: `npm run check` (run by the
+# build) compares the two, so keep them in sync if you add a field in the code.
+
+media:
+  - name: photos
+    label: Photos
+    icon: Image01
+    input: public/media/photos
+    output: /media/photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: videos
+    label: Vidéos
+    icon: Video01
+    input: public/media/videos
+    output: /media/videos
+    extensions: [mp4, webm, jpg, jpeg, png, webp]
+    rename: safe
+  - name: site
+    label: Portrait et partage
+    icon: UserSquare
+    input: public/media/site
+    output: /media/site
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: 'Contenu : {path} (via Pages CMS)'
+
+components:
+  slot:
+    type: object
+    label: Créneau de l’agenda
+    description: L’heure et le nom de session affichés au-dessus du titre (le site se lit comme un programme d’événement).
+    required: true
+    fields:
+      - name: time
+        label: Heure
+        type: string
+        required: true
+        pattern:
+          regex: '^\d{2}:\d{2}$'
+          message: Format HH:MM, par exemple 09:30
+      - name: label
+        label: Nom de la session
+        type: string
+        required: true
+  tone:
+    type: select
+    label: Couleur
+    required: true
+    options:
+      values:
+        - { name: blue, label: Bleu }
+        - { name: coral, label: Corail }
+        - { name: ice, label: Pervenche }
+        - { name: ink, label: Marine }
+        - { name: violet, label: Violet }
+        - { name: paper, label: Blanc }
+  anchor:
+    type: select
+    label: Lien vers
+    required: true
+    options:
+      values:
+        - { name: '#top', label: Haut de page }
+        - { name: '#about', label: About }
+        - { name: '#tracks', label: Six tracks }
+        - { name: '#principles', label: How I work }
+        - { name: '#work', label: Selected work }
+        - { name: '#photos', label: Photos }
+        - { name: '#experience', label: Experience }
+        - { name: '#reviews', label: Reviews }
+        - { name: '#education', label: Education }
+        - { name: '#skills', label: Skills }
+        - { name: '#offstage', label: Off stage }
+        - { name: '#reel', label: Vidéos des Francofolies }
+        - { name: '#contact', label: Contact }
+  clip:
+    type: object
+    required: true
+    fields:
+      - { name: cue, label: Numéro, type: string, required: true }
+      - { name: label, label: Légende, type: string, required: true }
+      - { name: meta, label: Précision (facultatif), type: string, description: Petit texte gris après la légende. }
+      - { name: tag, label: Étiquette sur l’écran (facultatif), type: string }
+      - { name: alt, label: Description de la vidéo, type: text, required: true, description: Pour les lecteurs d’écran et Google. }
+      - name: video
+        label: Vidéo
+        type: file
+        required: true
+        description: 'MP4 court (10 à 15 s, moins de 10 Mo). Elle est toujours lue sans le son sur le site.'
+        options: { media: videos, extensions: [mp4, webm] }
+      - name: poster
+        label: Image d’attente
+        type: image
+        required: true
+        description: Image affichée avant le chargement de la vidéo (même cadrage que la vidéo).
+        options: { media: videos }
+
+content:
+  - name: settings
+    label: Réglages
+    type: group
+    items:
+      - name: site
+        label: Identité et référencement
+        icon: UserCircle
+        type: file
+        path: content/site.json
+        operations: false
+        fields:
+          - { name: name, label: Nom complet, type: string, required: true }
+          - { name: firstName, label: Prénom, type: string, required: true }
+          - { name: lastName, label: Nom, type: string, required: true }
+          - { name: initials, label: Initiales, type: string, required: true }
+          - { name: role, label: Poste, type: string, required: true, description: Imprimé sur le badge 3D et repris pour Google. }
+          - { name: company, label: Entreprise, type: string, required: true }
+          - { name: city, label: Ville, type: string, required: true }
+          - name: timeZone
+            label: Fuseau horaire
+            type: string
+            required: true
+            description: 'Format IANA, par exemple Europe/Paris (heure locale affichée en haut de page).'
+          - name: email
+            label: E-mail
+            type: string
+            required: true
+            pattern: { regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$', message: Adresse e-mail invalide }
+          - name: linkedin
+            label: Lien LinkedIn
+            type: string
+            required: true
+            description: Le QR code au dos du badge est recréé automatiquement à partir de ce lien.
+            pattern: { regex: '^https://', message: 'Le lien doit commencer par https://' }
+          - { name: linkedinLabel, label: LinkedIn (texte affiché), type: string, required: true }
+          - name: portrait
+            label: Photo du badge 3D
+            type: image
+            required: true
+            description: Portrait vertical, environ 720 × 900 px.
+            options: { media: site }
+          - name: seo
+            label: Référencement (Google, LinkedIn…)
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Titre de la page
+                type: string
+                required: true
+                description: 'Le titre bleu dans Google et l’onglet du navigateur : 60 caractères maximum, ton nom en premier.'
+              - name: description
+                label: Description
+                type: text
+                required: true
+                description: 'Le texte sous le titre dans Google : 150 à 160 caractères.'
+              - name: image
+                label: Image de partage
+                type: image
+                required: true
+                description: 'Aperçu quand le lien est partagé (LinkedIn, WhatsApp…) : 1200 × 630 px.'
+                options: { media: site }
+              - { name: imageAlt, label: Description de l’image de partage, type: string, required: true }
+              - name: indexing
+                label: Visible dans les moteurs de recherche
+                type: boolean
+                description: Décoche pour demander à Google et Bing de ne pas référencer le site.
+              - name: googleVerification
+                label: Code Google Search Console (facultatif)
+                type: string
+                description: 'Méthode « Balise HTML » : colle la valeur de content="…" (la balise entière marche aussi).'
+              - name: bingVerification
+                label: Code Bing Webmaster Tools (facultatif)
+                type: string
+                description: 'Balise msvalidate.01 : colle la valeur de content="…" (la balise entière marche aussi).'
+      - name: nav
+        label: Menu
+        icon: Menu01
+        type: file
+        path: content/nav.json
+        operations: false
+        fields:
+          - name: items
+            label: Liens du menu
+            type: object
+            list: { min: 1, max: 9, collapsible: { collapsed: true, summary: '{fields.time} · {fields.label}' } }
+            fields:
+              - { name: label, label: Texte, type: string, required: true }
+              - { name: href, component: anchor }
+              - name: time
+                label: Heure
+                type: string
+                required: true
+                pattern: { regex: '^\d{2}:\d{2}$', message: Format HH:MM }
+
+  - name: page
+    label: Sections de la page
+    type: group
+    items:
+      - name: hero
+        label: 1 · Accueil (badge 3D)
+        icon: Home01
+        type: file
+        path: content/hero.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - name: greetings
+            label: Bonjour dans mes langues
+            type: object
+            list: { min: 1, max: 6 }
+            fields:
+              - { name: lang, label: Code langue, type: string, required: true, description: 'en, fr, es, zh…' }
+              - { name: text, label: Texte, type: string, required: true }
+          - { name: intro, label: Phrase d’introduction, type: text, required: true, description: Mets des *astérisques* autour des mots à surligner. }
+          - name: primaryCta
+            label: Bouton principal
+            type: object
+            required: true
+            fields:
+              - { name: label, label: Texte, type: string, required: true }
+              - { name: href, component: anchor }
+          - name: secondaryCta
+            label: Bouton secondaire
+            type: object
+            required: true
+            fields:
+              - { name: label, label: Texte, type: string, required: true }
+              - { name: href, component: anchor }
+          - { name: hint, label: Indice (souris), type: string, required: true }
+          - { name: hintTouch, label: Indice (écran tactile), type: string, required: true }
+          - { name: flipHint, label: Indice pour retourner le badge (souris), type: string, required: true }
+          - { name: flipHintTouch, label: Indice pour retourner le badge (tactile), type: string, required: true }
+          - { name: badgeLabel, label: Description du badge 3D, type: text, required: true, description: Lue par les lecteurs d’écran. }
+
+      - name: ticker
+        label: 2 · Bandeau défilant
+        icon: TextAlignLeft
+        type: file
+        path: content/ticker.json
+        operations: false
+        fields:
+          - { name: label, label: Étiquette, type: string, required: true }
+          - { name: items, label: Mots qui défilent, type: string, list: { min: 1 } }
+
+      - name: about
+        label: 3 · About me
+        icon: User
+        type: file
+        path: content/about.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: statement, label: Phrase d’accroche, type: text, required: true, description: Mets des *astérisques* autour des mots à surligner. }
+          - { name: paragraphs, label: Paragraphes, type: text, list: { min: 1 } }
+          - name: facts
+            label: Fiche (Based in, Speaks…)
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.label}' } }
+            fields:
+              - { name: label, label: Intitulé, type: string, required: true }
+              - { name: value, label: Valeur, type: string, required: true }
+          - { name: boardTitle, label: Titre du tableau des chiffres, type: string, required: true }
+          - name: stats
+            label: Chiffres clés
+            type: object
+            list: { max: 6, collapsible: { collapsed: true, summary: '{fields.value} · {fields.label}' } }
+            fields:
+              - { name: value, label: Chiffre, type: string, required: true }
+              - { name: label, label: Légende, type: string, required: true }
+
+      - name: tracks
+        label: 4 · Six tracks
+        icon: GridView
+        type: file
+        path: content/tracks.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - { name: label, label: Étiquette des cartes, type: string, required: true }
+          - name: items
+            label: Tracks
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{fields.title}' } }
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+              - { name: tags, label: Outils (étiquettes), type: string, list: true }
+              - { name: tone, component: tone }
+              - name: icon
+                label: Icône
+                type: select
+                required: true
+                options:
+                  values:
+                    - { name: mail, label: E-mail }
+                    - { name: web, label: Web }
+                    - { name: social, label: Réseaux sociaux }
+                    - { name: stage, label: Scène }
+                    - { name: chart, label: Graphique }
+                    - { name: chip, label: Puce (tech) }
+
+      - name: principles
+        label: 5 · How I work
+        icon: CheckList
+        type: file
+        path: content/principles.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - name: items
+            label: Règles
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{fields.title}' } }
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+
+      - name: events
+        label: 6 · Selected work (tickets)
+        icon: Ticket01
+        type: file
+        path: content/events.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: hintDesktop, label: Indice (ordinateur), type: string, required: true }
+          - { name: hintTouch, label: Indice (tactile), type: string, required: true }
+          - { name: roleLabel, label: Intitulé « My role », type: string, required: true }
+          - { name: admit, label: Mention du ticket, type: string, required: true }
+          - { name: viewportLabel, label: Description de la zone (lecteurs d’écran), type: string, required: true }
+          - { name: outroKicker, label: Fin du défilé · surtitre, type: string, required: true }
+          - { name: outroTitle, label: Fin du défilé · texte, type: text, required: true }
+          - { name: outroCta, label: Fin du défilé · bouton, type: string, required: true }
+          - name: items
+            label: Tickets
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{fields.name} · {fields.org}' } }
+            fields:
+              - { name: name, label: Nom, type: string, required: true }
+              - { name: org, label: Entreprise, type: string, required: true }
+              - { name: venue, label: Lieu, type: string, required: true }
+              - { name: date, label: Date, type: string, required: true }
+              - { name: track, label: Type de travail, type: string, required: true }
+              - { name: summary, label: Résumé, type: text, required: true }
+              - { name: role, label: Mon rôle, type: string, required: true }
+              - { name: points, label: Points, type: string, list: true }
+              - { name: stamp, label: Tampon, type: string, required: true, description: Un mot court. }
+              - { name: tone, component: tone }
+
+      - name: gallery
+        label: 7 · Photos (roue 3D)
+        icon: Image01
+        type: file
+        path: content/gallery.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - { name: hint, label: Indice (souris), type: string, required: true }
+          - { name: hintTouch, label: Indice (tactile), type: string, required: true }
+          - { name: prev, label: Bouton photo précédente, type: string, required: true }
+          - { name: next, label: Bouton photo suivante, type: string, required: true }
+          - { name: pause, label: Bouton pause, type: string, required: true }
+          - { name: play, label: Bouton lecture, type: string, required: true }
+          - { name: pauseLabel, label: Description du bouton pause, type: string, required: true }
+          - { name: playLabel, label: Description du bouton lecture, type: string, required: true }
+          - { name: open, label: Bouton agrandir, type: string, required: true }
+          - { name: close, label: Bouton fermer, type: string, required: true }
+          - { name: counter, label: Mot « Photo » du compteur, type: string, required: true }
+          - name: items
+            label: Photos de la roue
+            type: object
+            list: { min: 3, max: 24, collapsible: { collapsed: true, summary: '{fields.caption}' } }
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+                description: 'JPG, PNG ou WebP. Les photos lourdes sont réduites automatiquement à la mise en ligne.'
+                options: { media: photos }
+              - { name: caption, label: Légende, type: string, required: true }
+              - { name: event, label: Événement · lieu, type: string, required: true, description: 'La partie avant « · » devient l’étiquette posée sur la photo.' }
+              - { name: alt, label: Description de la photo, type: text, required: true, description: Ce que montre la photo, pour Google et les lecteurs d’écran. }
+
+      - name: experience
+        label: 8 · Experience (la tournée)
+        icon: Route01
+        type: file
+        path: content/experience.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: hint, label: Indice, type: string, required: true }
+          - { name: nowLabel, label: Mention « Now », type: string, required: true }
+          - name: stops
+            label: Étapes
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{fields.period} · {fields.org}' } }
+            fields:
+              - { name: period, label: Période, type: string, required: true }
+              - { name: city, label: Ville, type: string, required: true }
+              - { name: org, label: Entreprise, type: string, required: true }
+              - { name: role, label: Poste, type: string, required: true }
+              - { name: points, label: Ce que j’y ai fait, type: string, list: true }
+              - { name: current, label: Poste actuel, type: boolean }
+              - name: link
+                label: Lien sous les points (facultatif)
+                type: object
+                fields:
+                  - { name: label, label: Texte, type: string, required: true }
+                  - { name: href, component: anchor }
+          - { name: openersTitle, label: Titre des premières expériences, type: string, required: true }
+          - { name: openersNote, label: Phrase des premières expériences, type: text, required: true }
+          - name: openers
+            label: Premières expériences
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.org}' } }
+            fields:
+              - { name: period, label: Période, type: string, required: true }
+              - { name: org, label: Entreprise, type: string, required: true }
+              - { name: role, label: Poste, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+
+      - name: reviews
+        label: 9 · Reviews (recommandations)
+        icon: Comment01
+        type: file
+        path: content/reviews.json
+        operations: false
+        fields:
+          - name: show
+            label: Afficher la section
+            type: boolean
+            description: Décoche pour la masquer, par exemple en attendant l’accord des personnes citées.
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - { name: label, label: Mention au-dessus des citations, type: string, required: true }
+          - { name: translated, label: Mention « traduit », type: string, required: true }
+          - { name: showOriginal, label: Bouton « lire l’original », type: string, required: true }
+          - { name: showTranslation, label: Bouton « revenir à l’anglais », type: string, required: true }
+          - { name: more, label: Texte du lien LinkedIn, type: string, required: true }
+          - { name: moreHref, label: Lien LinkedIn, type: string, required: true, pattern: { regex: '^https://', message: 'Le lien doit commencer par https://' } }
+          - name: items
+            label: Recommandations
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.name}' } }
+            fields:
+              - { name: quote, label: Citation (en anglais), type: text, required: true, description: Mets des *astérisques* autour des mots à surligner. }
+              - { name: original, label: Texte original (facultatif), type: text, description: Si la citation est une traduction. }
+              - { name: originalLang, label: Langue de l’original, type: string, description: 'fr, es… (laisser vide sinon)' }
+              - { name: name, label: Nom, type: string, required: true }
+              - { name: initials, label: Initiales, type: string, required: true }
+              - { name: role, label: Poste, type: string, required: true }
+              - { name: context, label: Lien avec moi, type: string, required: true }
+              - { name: date, label: Date, type: string, required: true }
+              - { name: tone, component: tone }
+
+      - name: education
+        label: 10 · Education
+        icon: MortarboardDouble
+        type: file
+        path: content/education.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - name: degree
+            label: Double diplôme (brochure)
+            type: object
+            required: true
+            fields:
+              - { name: school, label: École, type: string, required: true }
+              - { name: campus, label: Campus, type: string, required: true }
+              - { name: kicker, label: Surtitre, type: string, required: true }
+              - { name: seal, label: Texte du sceau, type: string, required: true, description: 'Il tourne autour du sceau : termine-le par « · ».' }
+              - name: degrees
+                label: Diplômes
+                type: object
+                list: { min: 1 }
+                fields:
+                  - { name: name, label: Nom, type: string, required: true }
+                  - { name: note, label: Note, type: text, required: true }
+              - { name: toolsTitle, label: Titre des outils, type: string, required: true }
+              - { name: tools, label: Outils, type: string, list: true }
+              - { name: timetableTitle, label: Titre de l’emploi du temps, type: string, required: true }
+              - name: timetable
+                label: Emploi du temps
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{fields.group}' } }
+                fields:
+                  - { name: group, label: Groupe de matières, type: string, required: true }
+                  - name: items
+                    label: Cours
+                    type: object
+                    list: { min: 1 }
+                    fields:
+                      - { name: title, label: Cours, type: string, required: true }
+                      - { name: tag, label: Étiquette (facultatif), type: string }
+              - { name: labsTitle, label: Titre des projets, type: string, required: true }
+              - name: labs
+                label: Projets (In the lab)
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{fields.title}' } }
+                fields:
+                  - { name: title, label: Titre, type: string, required: true }
+                  - { name: detail, label: Détail, type: text, required: true, description: 'Commence par les outils, puis « · » et le projet (ex. « R · Le cas iFood… »).' }
+          - { name: earlierTitle, label: Titre des études précédentes, type: string, required: true }
+          - name: earlier
+            label: Études précédentes
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.school}' } }
+            fields:
+              - { name: school, label: École, type: string, required: true }
+              - { name: program, label: Programme, type: string, required: true }
+              - { name: kind, label: Type, type: string, required: true }
+              - { name: detail, label: Détail, type: text, required: true }
+              - { name: engineering, label: Style « plan d’ingénieur », type: boolean }
+
+      - name: skills
+        label: 11 · Skills (backstage)
+        icon: Wrench01
+        type: file
+        path: content/skills.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: setlistTitle, label: Titre de la setlist, type: string, required: true }
+          - { name: setlist, label: Setlist (compétences), type: string, list: { min: 1 } }
+          - { name: caseTitle, label: Titre du flight case, type: string, required: true }
+          - { name: caseHint, label: Indice (souris), type: string, required: true }
+          - { name: caseHintTouch, label: Indice (tactile), type: string, required: true }
+          - { name: tools, label: Outils (autocollants), type: string, list: { min: 1, max: 20 } }
+          - { name: certsTitle, label: Titre des certifications, type: string, required: true }
+          - { name: certsNote, label: Sous-titre des certifications, type: string, required: true }
+          - name: certs
+            label: Certifications (bracelets)
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.name}' } }
+            fields:
+              - { name: name, label: Nom, type: string, required: true }
+              - { name: detail, label: Détail (année, score), type: string, required: true }
+              - { name: tone, component: tone }
+          - { name: langTitle, label: Titre des langues, type: string, required: true }
+          - { name: langNote, label: Sous-titre des langues, type: string, required: true }
+          - name: languages
+            label: Langues (table de mixage)
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.name} · {fields.level}' } }
+            fields:
+              - { name: name, label: Langue, type: string, required: true }
+              - { name: level, label: Niveau, type: string, required: true }
+              - { name: detail, label: Détail (facultatif), type: string }
+              - { name: fader, label: Position du curseur (0 à 100), type: number, required: true, options: { min: 0, max: 100 } }
+
+      - name: offstage
+        label: 12 · Off stage (Francofolies)
+        icon: Music
+        type: file
+        path: content/offstage.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: title, label: Titre, type: string, required: true }
+          - name: reel
+            label: Vidéos des Francofolies
+            type: object
+            required: true
+            fields:
+              - name: show
+                label: Afficher les vidéos
+                type: boolean
+                description: Décoche pour masquer ce bloc (le lien depuis la tournée disparaît aussi).
+              - { name: kicker, label: Surtitre, type: string, required: true }
+              - { name: title, label: Titre, type: string, required: true, description: Mets des *astérisques* autour des mots à surligner. }
+              - { name: text, label: Texte, type: text, required: true }
+              - name: clips
+                label: Vidéos
+                type: object
+                required: true
+                fields:
+                  - { name: stage, component: clip, label: Vidéo 1 · grand écran }
+                  - { name: radio, component: clip, label: Vidéo 2 · téléphone (vertical) }
+              - { name: onAir, label: Mention « On air », type: string, required: true }
+              - { name: band, label: Texte du ruban, type: string, required: true }
+              - { name: play, label: Bouton lecture, type: string, required: true }
+              - { name: pause, label: Bouton pause, type: string, required: true }
+          - name: items
+            label: Centres d’intérêt
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.title}' } }
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+              - name: icon
+                label: Icône
+                type: select
+                required: true
+                options:
+                  values:
+                    - { name: theatre, label: Théâtre }
+                    - { name: tennis, label: Tennis }
+                    - { name: chess, label: Échecs }
+                    - { name: travel, label: Voyage }
+
+      - name: contact
+        label: 13 · Contact
+        icon: Mail01
+        type: file
+        path: content/contact.json
+        operations: false
+        fields:
+          - { name: slot, component: slot }
+          - { name: lines, label: Grand titre (une ligne par élément), type: string, list: { min: 1, max: 3 }, description: Mets des *astérisques* autour des mots à surligner. }
+          - { name: text, label: Texte, type: text, required: true }
+          - { name: email, label: Bouton e-mail, type: string, required: true }
+          - { name: copy, label: Bouton copier, type: string, required: true }
+          - { name: copied, label: Message « copié », type: string, required: true }
+          - { name: linkedin, label: Bouton LinkedIn, type: string, required: true }
+          - name: ticket
+            label: Ticket café
+            type: object
+            required: true
+            fields:
+              - { name: admit, label: Mention, type: string, required: true }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: where, label: Lieu, type: string, required: true }
+              - { name: dress, label: Dress code, type: string, required: true }
+              - { name: number, label: Numéro, type: string, required: true }
+
+      - name: footer
+        label: 14 · Pied de page
+        icon: LayoutBottom
+        type: file
+        path: content/footer.json
+        operations: false
+        fields:
+          - { name: thanks, label: Remerciement, type: string, required: true }
+          - { name: credits, label: Crédits, type: string, required: true }
+          - { name: backToTop, label: Lien retour en haut, type: string, required: true }
+
+      - name: badge
+        label: 15 · Texte du badge 3D
+        icon: IdentityCard
+        type: file
+        path: content/badge.json
+        operations: false
+        fields:
+          - { name: pass, label: Type de pass, type: string, required: true }
+          - { name: city, label: Ville, type: string, required: true }
+          - { name: number, label: Numéro, type: string, required: true }
+          - name: back
+            label: Dos du badge
+            type: object
+            required: true
+            fields:
+              - { name: scan, label: Texte du QR code, type: string, required: true }
+              - { name: found, label: Mention « si trouvé », type: string, required: true }
+              - { name: programme, label: Titre du programme, type: string, required: true }
+              - { name: slots, component: slot, label: Programme (5 créneaux max), list: { min: 1, max: 5 } }

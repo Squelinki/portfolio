@@ -1,0 +1,25 @@
+{
+  "slot": {
+    "time": "10:30",
+    "label": "House rules"
+  },
+  "title": "How I work.",
+  "items": [
+    {
+      "title": "The work is won upstream.",
+      "text": "A clear brief, a backward plan and a name next to every task, whether it’s an email programme, a website or a show. That’s what keeps the last week calm."
+    },
+    {
+      "title": "Every number needs a sentence.",
+      "text": "Pipeline from the accounts in the room isn’t pipeline created, and a lead isn’t always a new contact. I say which is which."
+    },
+    {
+      "title": "Compliance is part of the job.",
+      "text": "I set up privacy reviews, consent, purchase orders and the rules for public officials at kickoff, not the night before."
+    },
+    {
+      "title": "AI takes the repetitive work.",
+      "text": "I use AI every day, and I’m automating my most repetitive tasks to win back about two hours a week. This website was built with AI too."
+    }
+  ]
+}

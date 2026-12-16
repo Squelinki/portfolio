@@ -1,0 +1,37 @@
+{
+  "show": true,
+  "slot": {
+    "time": "13:30",
+    "label": "Reviews"
+  },
+  "title": "Heard backstage.",
+  "intro": "Two people who managed me directly, in their own words. Both recommendations are on my LinkedIn profile.",
+  "label": "Excerpt · LinkedIn recommendation",
+  "translated": "Translated from French",
+  "showOriginal": "Read the original (FR)",
+  "showTranslation": "Back to English",
+  "more": "Read them on LinkedIn",
+  "moreHref": "https://www.linkedin.com/in/samy-thiam/details/recommendations/",
+  "items": [
+    {
+      "quote": "… Samy focused on *marketing campaign execution, email marketing, content creation* for internal newsletters, landing page management, and social media administration.",
+      "name": "Thomas Legrand",
+      "initials": "TL",
+      "role": "Senior Digital Strategist, Amazon Web Services",
+      "context": "Managed me directly",
+      "date": "August 2025",
+      "tone": "paper"
+    },
+    {
+      "quote": "How could I not recommend Samy? […] His *adaptability, authenticity and boldness* made him a strong asset to our team. He grew, shared his vision and, above all, amazed us every day with his ideas and his many skills.",
+      "original": "Comment ne pas recommander Samy ? […] Ses *capacités d’adaptation, son authenticité et son audace* ont fait de lui un atout fort de notre équipe. Il a su grandir, partager sa vision, et surtout nous étonner quotidiennement par ses idées et ses compétences multiples.",
+      "originalLang": "fr",
+      "name": "Dorian Bensefia",
+      "initials": "DB",
+      "role": "My tutor at Le Spot, La Poste Groupe",
+      "context": "Managed me directly",
+      "date": "September 2023",
+      "tone": "ink"
+    }
+  ]
+}

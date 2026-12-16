@@ -1,0 +1,38 @@
+{
+  "slot": {
+    "time": "09:00",
+    "label": "Doors open"
+  },
+  "greetings": [
+    {
+      "lang": "en",
+      "text": "Hello, I’m"
+    },
+    {
+      "lang": "fr",
+      "text": "Bonjour, je suis"
+    },
+    {
+      "lang": "es",
+      "text": "Hola, soy"
+    },
+    {
+      "lang": "zh",
+      "text": "你好，我是"
+    }
+  ],
+  "intro": "Field marketer at *Microsoft France*, working on demand generation, email, web, social media and events. Computer engineering first, then business school, now a double degree in digital marketing, data analytics and AI.",
+  "primaryCta": {
+    "label": "See my work",
+    "href": "#work"
+  },
+  "secondaryCta": {
+    "label": "Get in touch",
+    "href": "#contact"
+  },
+  "hint": "Grab my badge",
+  "hintTouch": "Drag my badge",
+  "flipHint": "Click it to flip it",
+  "flipHintTouch": "Tap it to flip it",
+  "badgeLabel": "Interactive 3D event badge for Samy Thiam, Field Integrated Marketing Manager at Microsoft France. Drag it to make it swing and click it to flip it. The back has a QR code to my LinkedIn profile."
+}

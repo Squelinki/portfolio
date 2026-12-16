@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "label": "About",
+      "href": "#about",
+      "time": "09:30"
+    },
+    {
+      "label": "Work",
+      "href": "#work",
+      "time": "11:00"
+    },
+    {
+      "label": "Photos",
+      "href": "#photos",
+      "time": "12:15"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience",
+      "time": "13:00"
+    },
+    {
+      "label": "Education",
+      "href": "#education",
+      "time": "14:00"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills",
+      "time": "15:00"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact",
+      "time": "18:00"
+    }
+  ]
+}

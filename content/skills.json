@@ -1,0 +1,94 @@
+{
+  "slot": {
+    "time": "15:00",
+    "label": "Backstage"
+  },
+  "title": "My backstage kit.",
+  "setlistTitle": "Setlist",
+  "setlist": [
+    "Demand generation",
+    "Email marketing",
+    "Marketing automation",
+    "SEO / SEA",
+    "Social media & content",
+    "Marketing analytics",
+    "Event management",
+    "Public speaking",
+    "AI app building",
+    "Coding basics"
+  ],
+  "caseTitle": "Tools on the flight case",
+  "caseHint": "Drag the stickers around",
+  "caseHintTouch": "Move the stickers",
+  "tools": [
+    "Marketo",
+    "Pardot",
+    "RainFocus",
+    "Google Analytics",
+    "Google Ads",
+    "Power BI",
+    "Excel",
+    "Python",
+    "R",
+    "Premiere Pro",
+    "Final Cut Pro",
+    "Photoshop",
+    "Canva",
+    "M365 Copilot",
+    "Copilot Studio"
+  ],
+  "certsTitle": "Wristbands",
+  "certsNote": "Certifications",
+  "certs": [
+    {
+      "name": "Microsoft Certified: Azure Fundamentals",
+      "detail": "2026",
+      "tone": "blue"
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "detail": "85%",
+      "tone": "coral"
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "detail": "2026",
+      "tone": "ink"
+    },
+    {
+      "name": "Google Ads Search Certification",
+      "detail": "2026",
+      "tone": "ice"
+    },
+    {
+      "name": "TOSA Excel",
+      "detail": "805/1000",
+      "tone": "violet"
+    }
+  ],
+  "langTitle": "Mixing desk",
+  "langNote": "Languages",
+  "languages": [
+    {
+      "name": "French",
+      "level": "Native",
+      "fader": 100
+    },
+    {
+      "name": "English",
+      "level": "C2",
+      "detail": "TOEIC 955/990 · Cambridge C1 (180+)",
+      "fader": 94
+    },
+    {
+      "name": "Spanish",
+      "level": "B2",
+      "fader": 66
+    },
+    {
+      "name": "Mandarin",
+      "level": "A1",
+      "fader": 20
+    }
+  ]
+}

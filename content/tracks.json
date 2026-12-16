@@ -1,0 +1,76 @@
+{
+  "slot": {
+    "time": "10:00",
+    "label": "Tracks"
+  },
+  "title": "Six tracks, one programme.",
+  "intro": "Events are only one of them. Here is everything I work on, and where each track comes from.",
+  "label": "Track",
+  "items": [
+    {
+      "title": "Demand generation & email",
+      "text": "France Demand Generation Champion at Microsoft. Before that, email programmes that reached more than a million people at AWS, and automated nurturing in Pardot at TeamWork.",
+      "tags": [
+        "Email",
+        "Marketo",
+        "Pardot"
+      ],
+      "tone": "blue",
+      "icon": "mail"
+    },
+    {
+      "title": "Web, SEO & SEA",
+      "text": "TeamWork’s corporate website in Chinese, SEO tracked in Google Analytics, landing pages and lead-generation forms at AWS, and the Google Ads Search certification.",
+      "tags": [
+        "Google Analytics",
+        "Google Ads"
+      ],
+      "tone": "ice",
+      "icon": "web"
+    },
+    {
+      "title": "Content & social media",
+      "text": "AWS France social media, customer references for 12 industries, a LinkedIn speaker carousel with our agency, plus the video and visuals I produce myself.",
+      "tags": [
+        "Premiere Pro",
+        "Photoshop",
+        "Canva"
+      ],
+      "tone": "violet",
+      "icon": "social"
+    },
+    {
+      "title": "Events & experiences",
+      "text": "Frontier Tour Paris, Tech for Retail and Adopt AI at Microsoft, AWS Summit Paris and VivaTech before that. I’ve worked on them from the registrations to the mic.",
+      "tags": [
+        "RainFocus",
+        "Stage hosting"
+      ],
+      "tone": "coral",
+      "icon": "stage"
+    },
+    {
+      "title": "Data & analytics",
+      "text": "Audience targeting and campaign performance for EMEA at AWS, budget tracking in Excel and Power BI at Microsoft. Segmentation, machine learning and dashboards in my MSc in Digital Marketing, Data Analytics & AI.",
+      "tags": [
+        "Power BI",
+        "Excel",
+        "R",
+        "Python"
+      ],
+      "tone": "ink",
+      "icon": "chart"
+    },
+    {
+      "title": "AI & tech",
+      "text": "A first year of computer engineering at ESIEA, Azure and AWS certifications, and AI at work every day, from M365 Copilot to Copilot Studio. This website included.",
+      "tags": [
+        "Copilot Studio",
+        "Azure",
+        "AWS"
+      ],
+      "tone": "paper",
+      "icon": "chip"
+    }
+  ]
+}

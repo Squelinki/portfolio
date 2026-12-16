@@ -1,0 +1,56 @@
+{
+  "slot": {
+    "time": "17:00",
+    "label": "After hours"
+  },
+  "title": "Off stage.",
+  "reel": {
+    "show": true,
+    "kicker": "La Rochelle · Music festival",
+    "title": "Backstage at *Les Francofolies*.",
+    "text": "The stage has been part of my life since I was 12. At Les Francofolies de La Rochelle, one of France’s best-known music festivals, I saw it from the other side, as junior event communication manager.",
+    "clips": {
+      "stage": {
+        "cue": "1",
+        "label": "The main stage, from the side",
+        "tag": "Main stage",
+        "alt": "Video from the side of the Francofolies main stage as an artist walks out in front of a packed crowd, with the towers of La Rochelle behind.",
+        "video": "/media/videos/francos-stage.mp4",
+        "poster": "/media/videos/francos-stage-poster.webp"
+      },
+      "radio": {
+        "cue": "2",
+        "label": "On the France Bleu set",
+        "alt": "Video of Samy, headphones on, speaking into a France Bleu microphone on the radio’s set at Les Francofolies.",
+        "video": "/media/videos/francos-radio.mp4",
+        "poster": "/media/videos/francos-radio-poster.webp"
+      }
+    },
+    "onAir": "On air",
+    "band": "STAFF · EVENT COMMS · LES FRANCOFOLIES · LA ROCHELLE · STAFF · EVENT COMMS",
+    "play": "Play the clips",
+    "pause": "Pause the clips"
+  },
+  "items": [
+    {
+      "title": "Theatre",
+      "text": "On stage since I was 12, with several competitions along the way.",
+      "icon": "theatre"
+    },
+    {
+      "title": "Tennis",
+      "text": "More than five years of play, with tournaments won.",
+      "icon": "tennis"
+    },
+    {
+      "title": "Chess",
+      "text": "A regular player since childhood.",
+      "icon": "chess"
+    },
+    {
+      "title": "Travel",
+      "text": "Immersing myself in new cultures.",
+      "icon": "travel"
+    }
+  ]
+}

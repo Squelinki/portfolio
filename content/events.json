@@ -1,0 +1,147 @@
+{
+  "slot": {
+    "time": "11:00",
+    "label": "Featured sessions"
+  },
+  "title": "Selected work.",
+  "hintDesktop": "Keep scrolling",
+  "hintTouch": "Swipe",
+  "roleLabel": "My role",
+  "admit": "Admit one",
+  "viewportLabel": "Selected work (scroll sideways)",
+  "outroKicker": "Intermission",
+  "outroTitle": "That was the highlights reel. The photo call comes next, then the full tour.",
+  "outroCta": "See the photos",
+  "items": [
+    {
+      "name": "Demand Generation Champion",
+      "org": "Microsoft France",
+      "venue": "CMO France marketing team",
+      "date": "Since 2026",
+      "track": "Demand generation",
+      "summary": "Within weeks of joining, I was named France Demand Generation Champion. The France email calendar is mine, and every new email request goes through me before EMEA approval.",
+      "role": "France champion",
+      "points": [
+        "Owner of the France email calendar",
+        "Every new email request reviewed before EMEA approval",
+        "Named within weeks of joining"
+      ],
+      "stamp": "Champion",
+      "tone": "blue"
+    },
+    {
+      "name": "Frontier Tour Paris",
+      "org": "Microsoft France",
+      "venue": "CNIT Forest, Paris La Défense",
+      "date": "20 Oct 2026",
+      "track": "Event",
+      "summary": "The first EMEA stop of Microsoft’s Frontier Tour, with Satya Nadella’s keynote. Sold out.",
+      "role": "Registrations & briefings",
+      "points": [
+        "82 employee passes across 5 sales organisations",
+        "Registrations for the 120-seat CEO Connection",
+        "4 customer journeys by solution area",
+        "Know-before-you-go emails, staff briefings and the help desk on the day"
+      ],
+      "stamp": "Sold out",
+      "tone": "ink"
+    },
+    {
+      "name": "AWS email programmes",
+      "org": "Amazon Web Services",
+      "venue": "France & Southern Europe",
+      "date": "2024 – 2025",
+      "track": "Email marketing",
+      "summary": "Email programmes I designed and ran for AWS in France and Southern Europe.",
+      "role": "Design & delivery",
+      "points": [
+        "More than a million recipients in eight months",
+        "Engagement above industry benchmarks"
+      ],
+      "stamp": "1M+",
+      "tone": "violet"
+    },
+    {
+      "name": "Tech for Retail",
+      "org": "Microsoft France",
+      "venue": "Paris Expo Porte de Versailles, booth E71",
+      "date": "30 Nov – 1 Dec 2026",
+      "track": "Event",
+      "summary": "I was the MC of the Microsoft booth theatre, which ran 26 sessions in two days, all on headphones, with 17 customers and partners on stage.",
+      "role": "Stage host",
+      "points": [
+        "L’Oréal, Chanel, Danone and Pernod Ricard among the speakers",
+        "46 booth staff and speakers briefed",
+        "Staffing, badges and programme screens",
+        "LinkedIn posts and the first draft of the recap"
+      ],
+      "stamp": "On air",
+      "tone": "coral"
+    },
+    {
+      "name": "A corporate website in Chinese",
+      "org": "TeamWork Corporate",
+      "venue": "Paris",
+      "date": "2025 – 2026",
+      "track": "Web, SEO & automation",
+      "summary": "At TeamWork, I led the creation of the corporate website in Chinese, ran automated nurturing campaigns in Pardot and worked on SEO for the consulting offers.",
+      "role": "Digital marketing",
+      "points": [
+        "Localisation and translation of the key service offers",
+        "Pardot nurturing, with segmented databases for the sales teams",
+        "SEO for the Business Consulting offers, tracked in Google Analytics",
+        "Video and visuals in Premiere Pro, Photoshop and Canva"
+      ],
+      "stamp": "Localised",
+      "tone": "paper"
+    },
+    {
+      "name": "AWS France on social media",
+      "org": "Amazon Web Services",
+      "venue": "France & Southern Europe",
+      "date": "2024 – 2025",
+      "track": "Content & social",
+      "summary": "I managed AWS France’s social media and digital event experiences, and produced customer references across 12 industries.",
+      "role": "Content & social",
+      "points": [
+        "Customer references for 12 industries",
+        "AWS France social media",
+        "Digital event experiences"
+      ],
+      "stamp": "Posted",
+      "tone": "ice"
+    },
+    {
+      "name": "AWS Summit Paris & VivaTech",
+      "org": "Amazon Web Services",
+      "venue": "Paris",
+      "date": "2025",
+      "track": "Digital marketing",
+      "summary": "Digital marketing for AWS Summit Paris (11K+ attendees) and VivaTech, contributing to record-breaking audience acquisition.",
+      "role": "Digital marketing",
+      "points": [
+        "Landing pages and lead-generation forms",
+        "Digital campaigns to fill the rooms",
+        "Part of a record-breaking audience acquisition"
+      ],
+      "stamp": "Record",
+      "tone": "blue"
+    },
+    {
+      "name": "Adopt AI Summit",
+      "org": "Microsoft France",
+      "venue": "Grand Palais, Paris",
+      "date": "3–4 Dec 2026",
+      "track": "Partnerships & social",
+      "summary": "Microsoft France was Platinum sponsor of this 20,000+ attendee summit. I handled the paperwork behind our Corporate Lab and the social side of our speakers.",
+      "role": "Partnerships & social",
+      "points": [
+        "Corporate Lab contracting, including the privacy review, legal addendum and purchase order",
+        "A 4-speaker LinkedIn carousel with the agency",
+        "Speaker visuals and the employee social kit"
+      ],
+      "stamp": "Platinum",
+      "tone": "ink"
+    }
+  ]
+}

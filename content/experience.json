@@ -1,0 +1,109 @@
+{
+  "slot": {
+    "time": "13:00",
+    "label": "The tour"
+  },
+  "title": "The tour so far.",
+  "hint": "Open a stop to see what I did there.",
+  "nowLabel": "Now",
+  "stops": [
+    {
+      "period": "Sep 2026 – Now",
+      "city": "Issy-les-Moulineaux",
+      "org": "Microsoft France",
+      "role": "Field Integrated Marketing Manager, CMO France",
+      "current": true,
+      "points": [
+        "As France Demand Generation Champion, I own the France email calendar and review every request before EMEA approval.",
+        "Frontier Tour Paris, Tech for Retail and Adopt AI, three flagship events in three months.",
+        "Budget tracking for CMO France in Excel and Power BI, and purchase requests for event suppliers.",
+        "Organising the weekly v-team for Frontier Transformation Day France."
+      ]
+    },
+    {
+      "period": "Nov 2025 – Aug 2026",
+      "city": "Paris",
+      "org": "TeamWork Corporate",
+      "role": "Digital Marketing & Communication Manager",
+      "points": [
+        "Automated nurturing campaigns in Salesforce Pardot, with database segmentation for the sales teams.",
+        "Led the creation of the Chinese corporate website, including localisation and translation.",
+        "SEO for the Business Consulting offers with Google Analytics; video and visuals in Premiere Pro, Photoshop and Canva."
+      ]
+    },
+    {
+      "period": "Sep 2024 – Aug 2025",
+      "city": "Paris",
+      "org": "Amazon Web Services",
+      "role": "Digital Marketing Manager, France & Southern Europe",
+      "points": [
+        "Digital marketing for AWS Summit Paris (11K+ attendees) and VivaTech, contributing to record-breaking audience acquisition.",
+        "Email programmes reaching 1M+ recipients over 8 months, with above-industry engagement.",
+        "Took part in EMEA initiatives to improve audience targeting and campaign performance.",
+        "AWS France social media and digital event experiences, customer references for 12 industries, landing pages and lead-generation forms."
+      ]
+    },
+    {
+      "period": "May – Aug 2024",
+      "city": "Paris",
+      "org": "Dans Le Noir?",
+      "role": "Executive Assistant",
+      "points": [
+        "Reservations and quotes for 3 venues, guest welcome and liaison with franchises worldwide, plus social media and stock."
+      ]
+    },
+    {
+      "period": "Festival season",
+      "city": "La Rochelle",
+      "org": "Les Francofolies",
+      "role": "Junior Event Communication Manager",
+      "points": [
+        "Event communication on site at Les Francofolies de La Rochelle, one of France’s best-known music festivals.",
+        "Public speaking and video on the job. The backstage reel further down has a few seconds of both."
+      ],
+      "link": {
+        "label": "Watch the backstage reel",
+        "href": "#reel"
+      }
+    },
+    {
+      "period": "May – Aug 2023",
+      "city": "Issy-les-Moulineaux",
+      "org": "Le Spot, La Poste Groupe HQ",
+      "role": "Digital Animation Manager",
+      "points": [
+        "Welcomed visitors and led guided tours of the site in several languages; created webinars.",
+        "Designed the posters and produced the video clips for Le Spot.",
+        "At VivaTech, presented the group’s innovation ecosystem on the La Poste Groupe booth."
+      ]
+    }
+  ],
+  "openersTitle": "Opening acts",
+  "openersNote": "It started with debates, airports, a five-star hotel and a radio station.",
+  "openers": [
+    {
+      "period": "Oct 2022 – Apr 2023",
+      "org": "GEM En Débat",
+      "role": "Debate Facilitator",
+      "text": "Debates for GEM’s debate association, covering facilitation, email marketing and political communication."
+    },
+    {
+      "period": "Jun – Aug 2022",
+      "org": "Groupe ADP",
+      "role": "Airport Reception Agent (Customs)",
+      "text": "Passenger flows, complaints and claims, airport rules, and flight bookings and cancellations."
+    },
+    {
+      "period": "Jun – Sep 2021",
+      "org": "Hôtel du Collectionneur",
+      "role": "Hotel Hospitality Specialist",
+      "text": "Catering and in-room guest experience in a five-star hotel in Paris."
+    },
+    {
+      "period": "Dec 2017",
+      "org": "RTL",
+      "role": "Intern, Audiovisual Production",
+      "text": "Audiovisual production and content management at one of France’s leading radio stations."
+    }
+  ]
+}

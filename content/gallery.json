@@ -1,0 +1,87 @@
+{
+  "slot": {
+    "time": "12:15",
+    "label": "Photo call"
+  },
+  "title": "In pictures.",
+  "intro": "A few frames from the road with Microsoft, AWS and La Poste Groupe. Some on stage, some on the booth, some behind the scenes.",
+  "hint": "Grab the wheel and spin it either way. Click a photo to enlarge it.",
+  "hintTouch": "Swipe to spin the wheel either way. Tap a photo to enlarge it.",
+  "prev": "Previous photo",
+  "next": "Next photo",
+  "pause": "Pause",
+  "play": "Play",
+  "pauseLabel": "Pause the rotation",
+  "playLabel": "Restart the rotation",
+  "open": "Enlarge",
+  "close": "Close",
+  "counter": "Photo",
+  "items": [
+    {
+      "image": "/media/photos/tfr-hosting.webp",
+      "caption": "Hosting the Microsoft booth theatre",
+      "event": "Tech for Retail · Paris Expo, booth E71",
+      "alt": "Samy, microphone in hand, introduces a Pernod Ricard and Microsoft session in the Microsoft booth theatre, in front of an audience wearing headphones."
+    },
+    {
+      "image": "/media/photos/vivatech-wahl.webp",
+      "caption": "Presenting to Philippe Wahl, then Chairman & CEO of La Poste Groupe",
+      "event": "VivaTech · La Poste Groupe, Open Innovation",
+      "alt": "Samy, in a yellow La Poste Groupe T-shirt, presents the group’s innovation ecosystem on an interactive screen to Philippe Wahl, then Chairman and CEO of La Poste Groupe, on the Open Innovation booth at VivaTech."
+    },
+    {
+      "image": "/media/photos/tfr-team.webp",
+      "caption": "The booth crew",
+      "event": "Tech for Retail · Microsoft booth",
+      "alt": "Nine members of the Microsoft team, Samy among them, pose on the pink floor of the Microsoft booth."
+    },
+    {
+      "image": "/media/photos/aws-summit.webp",
+      "caption": "Group photo at the AWS Community Lounge",
+      "event": "AWS Summit Paris",
+      "alt": "A large crowd, many in light blue AWS T-shirts, gathered for a group photo in the AWS Community Lounge at AWS Summit Paris, seen from above."
+    },
+    {
+      "image": "/media/photos/frontier-keynote.webp",
+      "caption": "The opening keynote",
+      "event": "Frontier Tour Paris · CNIT Forest",
+      "alt": "The opening keynote of the Frontier Tour in Paris, with a speaker on stage in front of a giant panorama of Paris titled Frontier Transformation."
+    },
+    {
+      "image": "/media/photos/tfr-keynote.webp",
+      "caption": "Danone and Microsoft on the main stage",
+      "event": "Tech for Retail · Paris Expo",
+      "alt": "A Danone and Microsoft keynote on the Tech for Retail main stage, with the two speakers in white armchairs under a giant screen."
+    },
+    {
+      "image": "/media/photos/vivatech-duo.webp",
+      "caption": "On the La Poste Groupe booth",
+      "event": "VivaTech · Open Innovation",
+      "alt": "Samy and a colleague, both in yellow La Poste Groupe T-shirts with their arms crossed, pose in front of a Galaxie Innovation screen on the Open Innovation booth at VivaTech."
+    },
+    {
+      "image": "/media/photos/tfr-booth.webp",
+      "caption": "Badge on, show on",
+      "event": "Tech for Retail · Microsoft booth",
+      "alt": "Samy in a dark suit with his exhibitor badge, standing on the Microsoft booth."
+    },
+    {
+      "image": "/media/photos/tfr-theatre.webp",
+      "caption": "26 sessions in two days, all on headphones",
+      "event": "Tech for Retail · The booth theatre",
+      "alt": "The Microsoft booth theatre seen from the audience. Samy stands next to the screen with a microphone while visitors walk past the booth."
+    },
+    {
+      "image": "/media/photos/frontier-clubmed.webp",
+      "caption": "Club Med and Microsoft on the main stage",
+      "event": "Frontier Tour Paris · CNIT Forest",
+      "alt": "A Club Med and Microsoft conversation on the Frontier Tour main stage, two speakers in white armchairs."
+    },
+    {
+      "image": "/media/photos/tfr-seat.webp",
+      "caption": "Front row at the booth theatre",
+      "event": "Tech for Retail · The booth theatre",
+      "alt": "Samy smiling, sitting in the front row of the booth theatre, with the headphones on the seats around him."
+    }
+  ]
+}
