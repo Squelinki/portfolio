@@ -90,6 +90,10 @@
     --gradient-ink: linear-gradient(90deg, #2a5fd6 0%, #5b4cc4 45%, #c2457d 75%, #d63a5e 100%);
     --gradient-glow: linear-gradient(90deg, #8db4fd 0%, #a99af0 40%, #e38ab8 70%, #ff8aa0 100%);
   }
+  /* Nothing may make the page wider than the screen, even for a moment (an animation waiting off to
+     the side): Safari on iPhone would zoom the whole page out to fit it. Clipping only body is not
+     enough, its clip moves to the window, which does not stop that zoom; with html clipped too,
+     body keeps its own clip. clip, unlike hidden, leaves position: sticky working. */
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
@@ -97,6 +101,7 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
@@ -2071,6 +2076,10 @@
   }
 
   /* — Skills (backstage) — */
+  /* The wristbands slide in from the sides (GSAP): clipped here while they wait off screen. */
+  .skills {
+    overflow-x: clip;
+  }
   .skills-grid {
     display: grid;
     gap: 1.5rem;
@@ -2633,9 +2642,9 @@
     width: 0.95rem;
     height: 0.95rem;
   }
-  /* No visible play/pause button: a click on the clips does it. Keyboard users still get the
-     button, shown only while it has the focus, just above the sound button: it never pushes the
-     sound button aside (a shift under the pointer would swallow the click). */
+  /* No visible play/pause button (a click on the clips turns the sound on or off, like the sound
+     button). Keyboard users still get it, shown only while it has the focus, just above the sound
+     button: it never pushes the sound button aside (a shift under the pointer would swallow the click). */
   .reel-keyboard-only {
     position: absolute;
     bottom: calc(100% + 0.6rem);
@@ -3001,7 +3010,9 @@
   }
 
   /* — Reviews: press cuttings taped to the backstage wall, tilted in 3D, translations that turn over — */
+  /* The cuttings arrive tilted further (--tilt-in): their corners are clipped by the section. */
   .reviews {
+    overflow-x: clip;
     background-image: radial-gradient(var(--color-line) 1.1px, transparent 1.5px);
     background-size: 24px 24px;
   }

@@ -97,7 +97,7 @@ components:
         label: Vidéo
         type: file
         required: true
-        description: 'MP4 court (10 à 15 s, moins de 10 Mo). Lue sans le son ; seule la vidéo 2 (France Bleu) s’écoute, quand le visiteur appuie sur le bouton son.'
+        description: 'MP4 court (10 à 15 s, moins de 10 Mo). Lue sans le son ; seule la vidéo 2 (France Bleu) s’écoute, quand le visiteur appuie sur le bouton son ou sur les vidéos.'
         options: { media: videos, extensions: [mp4, webm] }
       - name: poster
         label: Image d’attente
@@ -610,8 +610,8 @@ content:
                   - { name: radio, component: clip, label: Vidéo 2 · téléphone (vertical) }
               - { name: onAir, label: Mention « On air », type: string, required: true }
               - { name: band, label: Texte du ruban, type: string, required: true }
-              - { name: play, label: 'Bouton lecture (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: Un clic sur les vidéos les relance ; ce texte n’apparaît qu’au clavier. }
-              - { name: pause, label: 'Bouton pause (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: Un clic sur les vidéos les met en pause ; ce texte n’apparaît qu’au clavier. }
+              - { name: play, label: 'Bouton lecture (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: 'Les vidéos jouent seules à l’écran et s’arrêtent hors de l’écran ; ce bouton n’apparaît qu’au clavier.' }
+              - { name: pause, label: 'Bouton pause (invisible : clavier et lecteurs d’écran)', type: string, required: true, description: 'Pour arrêter les vidéos au clavier ; ce bouton n’apparaît qu’au clavier (un clic sur les vidéos active le son).' }
               - { name: soundOn, label: Bouton son (pour écouter la vidéo France Bleu), type: string, required: true }
               - { name: soundOff, label: Bouton son (pendant l’écoute), type: string, required: true }
           - name: items
@@ -665,7 +665,7 @@ content:
         operations: false
         fields:
           - { name: thanks, label: Remerciement, type: string, required: true }
-          - { name: credits, label: Crédits, type: string, required: true }
+          - { name: credits, label: Crédits (facultatif), type: string, required: false, description: 'Laisse vide pour ne rien afficher après « © année Samy Thiam ».' }
           - { name: backToTop, label: Lien retour en haut, type: string, required: true }
 
       - name: badge

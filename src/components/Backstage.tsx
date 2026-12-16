@@ -59,11 +59,12 @@ function SoundIcon({ on }: { on: boolean }) {
 /**
  * "Backstage at Les Francofolies": a stage screen and a phone playing two short clips, assembled in 3D
  * by the scroll (--p) and tilted by the mouse. The clips play muted while the reel is on screen and
- * never autoplay with reduced motion. There is no visible play/pause button: a click on the clips
- * pauses or restarts them, and keyboard users get a button that only shows when it has the focus
- * (moving content must stay pausable). The stage clip has no sound track; the France Bleu clip has
- * one, heard only after the visitor presses the sound button: it then restarts from the beginning,
- * plays once with sound and goes back to its silent loop. Leaving the reel mutes it.
+ * never autoplay with reduced motion. The stage clip has no sound track; the France Bleu clip has
+ * one: the sound button, or a click on the clips, restarts it from the beginning with its sound. It
+ * plays once with its sound, then goes back to its silent loop. Scrolling away pauses the clips but
+ * keeps the visitor's choice: coming back resumes them where they were, with the sound if it was on.
+ * There is no visible play/pause button: keyboard users get one that only shows when it has the
+ * focus (moving content must stay pausable).
  */
 export function Backstage() {
   const stage = useRef<HTMLDivElement>(null);
@@ -76,7 +77,7 @@ export function Backstage() {
   const [paused, setPaused] = useState<boolean | null>(null);
   // A browser that cannot decode the clips keeps the posters, without the buttons.
   const [failed, setFailed] = useState(false);
-  // Sound of the France Bleu clip: off until the visitor asks for it.
+  // Sound of the France Bleu clip: off until the visitor asks for it, then kept while scrolling.
   const [soundOn, setSoundOn] = useState(false);
 
   useScrollProgress(stage, { start: 1, end: 0.3 });
@@ -123,7 +124,7 @@ export function Backstage() {
     };
   }, []);
 
-  // Plays only while at least a fifth of the reel is on screen.
+  // Plays while any part of the reel is on screen (isIntersecting; the threshold only adds a callback).
   useEffect(() => {
     const el = stage.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -135,18 +136,24 @@ export function Backstage() {
   const running = paused === null ? !reduced : !paused;
   const shouldPlay = Boolean(sources) && visible && running && !failed;
 
+  // On screen the clips play, away they pause (the sound choice stays). A browser that refuses to
+  // resume the France Bleu clip with its sound, without a new click: it goes on silently, and the
+  // sound button says so.
   useEffect(() => {
     [stageVideo.current, radioVideo.current].forEach((video) => {
       if (!video) return;
-      if (shouldPlay) video.play().catch(() => undefined);
-      else video.pause();
+      if (!shouldPlay) {
+        video.pause();
+        return;
+      }
+      video.play().catch((error: unknown) => {
+        if (video !== radioVideo.current || video.muted || (error as { name?: string } | null)?.name !== 'NotAllowedError') return;
+        video.muted = true;
+        setSoundOn(false);
+        video.play().catch(() => undefined);
+      });
     });
   }, [shouldPlay, sources]);
-
-  // Scrolling away from the reel mutes the France Bleu clip again.
-  useEffect(() => {
-    if (!visible) setSoundOn(false);
-  }, [visible]);
 
   // The muted property follows the state (React only sets it as a property, so it is mirrored here).
   useEffect(() => {
@@ -160,25 +167,28 @@ export function Backstage() {
     const next = !running;
     setPaused(!next);
     [stageVideo.current, radioVideo.current].forEach((video) => {
-      if (!video || !video.currentSrc) return;
+      if (!video || !video.getAttribute('src')) return;
       if (next) video.play().catch(() => undefined);
       else video.pause();
     });
   };
 
   // Sound on: the clip restarts from the beginning with its sound, inside the click (browsers only
-  // allow sound after a gesture), and the clips start if they were paused. Sound off: muted again.
+  // allow sound after a gesture), and the stage clip starts if it was paused. The src attribute is
+  // enough: Safari on iPhone may not have loaded the clip yet, and play() loads it. Nothing here ever
+  // pauses a clip. Sound off: muted again, the silent loop goes on.
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
-    const video = radioVideo.current;
     if (next && !running) setPaused(false);
-    if (!video || !video.currentSrc) return;
+    const video = radioVideo.current;
+    if (!video || !video.getAttribute('src')) return;
     video.muted = !next;
     if (!next) return;
     video.currentTime = 0;
     video.play().catch(() => undefined);
-    if (!running && stageVideo.current?.currentSrc) stageVideo.current.play().catch(() => undefined);
+    const stageClip = stageVideo.current;
+    if (visible && stageClip?.getAttribute('src') && stageClip.paused) stageClip.play().catch(() => undefined);
   };
 
   // Heard once with its sound: back to the silent loop.
@@ -233,7 +243,7 @@ export function Backstage() {
         ref={stage}
         id="reel-stage"
         className={failed ? 'reel-stage' : 'reel-stage is-clickable'}
-        onClick={failed ? undefined : togglePlay}
+        onClick={failed ? undefined : toggleSound}
       >
         <div className="reel-rig">
           <div className="reel-screen">

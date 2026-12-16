@@ -25,9 +25,11 @@ export function Footer() {
           </ul>
         </nav>
         <div className="footer-bottom">
-          {/* The year of the build in the pre-rendered page; the browser's year after that. */}
+          {/* The year of the build in the pre-rendered page; the browser's year after that. The
+              credits are optional: left empty in the CMS, the line stops after the name. */}
           <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {site.name} · {footer.credits}
+            © {new Date().getFullYear()} {site.name}
+            {footer.credits?.trim() ? ` · ${footer.credits.trim()}` : null}
           </p>
           <p className="footer-clock">
             <span className="live-dot" aria-hidden="true" /> {site.city} <LocalTime />

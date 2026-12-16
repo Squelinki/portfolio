@@ -41,12 +41,15 @@ Bon à savoir :
   dans le dépôt GitHub, qui est public. Retire-la avant l'envoi si la photo a été prise chez toi
   (avec un outil qui retire les métadonnées, ou Options → Position au moment du partage sur iPhone) ;
 - **vidéos** (section 12) : MP4 courts, lus sans le son. Seule la vidéo 2 (France Bleu) s'écoute,
-  quand le visiteur appuie sur « Hear the France Bleu clip » : elle repart du début, passe une fois
-  avec le son, puis redevient muette. Une vidéo envoyée par le CMS est publiée telle quelle :
-  prépare-la d'abord avec `scripts/make-videos.sh` (taille, métadonnées retirées) ;
+  quand le visiteur appuie sur « Hear the France Bleu clip » ou sur les vidéos : elle repart du
+  début, passe une fois avec le son, puis redevient muette. Hors de l'écran, les vidéos se mettent
+  en pause sans couper le son choisi : elles reprennent au retour. Une vidéo envoyée par le CMS est
+  publiée telle quelle : prépare-la d'abord avec `scripts/make-videos.sh` (taille, métadonnées
+  retirées) ;
 - **masquer sans supprimer** : « Afficher la section » (Reviews), « Afficher les vidéos »
   (Francofolies ; le lien vers les vidéos depuis la tournée disparaît avec elles) et « Afficher le
-  portrait » (About ; mieux vaut le garder pour Google Images) ;
+  portrait » (About ; mieux vaut le garder pour Google Images) ; les crédits du pied de page
+  (section 14) sont facultatifs : vides, la ligne s'arrête après « © année Samy Thiam » ;
 - **le QR code** au dos du badge suit tout seul le lien LinkedIn des Réglages ;
 - **filet de sécurité** : avant chaque publication, un contrôle compare le contenu au schéma du
   CMS (texte obligatoire vidé, photo introuvable, choix invalide…). En cas d'erreur, rien n'est
@@ -155,10 +158,11 @@ ton CV sont ce qui accélère le plus.
   l'original en français.
 - **Education** : le double diplôme GEM (dont le MSc Digital Marketing, Data Analytics & AI), le
   programme, les projets, puis les formations précédentes (ESIEA en « plan d'ingénieur »).
-- **Skills**, **Off stage** (les deux vidéos des Francofolies, lues sans le son ; un clic dessus
-  les met en pause ou les relance, sans bouton visible, sauf au clavier ; le bouton « Hear the
-  France Bleu clip » fait entendre celle de France Bleu, et le voyant ON AIR bat plus vite pendant
-  l'écoute ; puis mes centres d'intérêt), **Contact**, et Paris la nuit en pied de page.
+- **Skills**, **Off stage** (les deux vidéos des Francofolies, lues sans le son ; le bouton
+  « Hear the France Bleu clip », ou un clic sur les vidéos, fait entendre celle de France Bleu, et
+  le voyant ON AIR bat plus vite pendant l'écoute ; hors de l'écran elles se mettent en pause et
+  reprennent au retour, avec le son s'il était activé ; bouton pause seulement au clavier ; puis mes
+  centres d'intérêt), **Contact**, et Paris la nuit en pied de page.
 
 ## 6. Développeurs
 

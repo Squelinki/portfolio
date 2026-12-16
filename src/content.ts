@@ -358,7 +358,7 @@ export const contact = contactJson as {
   ticket: { admit: string; title: string; where: string; dress: string; number: string };
 };
 
-export const footer = footerJson as { thanks: string; credits: string; backToTop: string };
+export const footer = footerJson as { thanks: string; credits?: string; backToTop: string };
 
 /** Text printed on the 3D badge (front and back). */
 export const badge = badgeJson as {

@@ -349,6 +349,35 @@ export function Gallery() {
     };
     const onUp = (event: PointerEvent) => end(event, false);
     const onCancel = (event: PointerEvent) => end(event, true);
+    // On iOS, touch-action: pan-y does not keep a swipe sideways (WebKit bug 232545): a little vertical
+    // drift hands it to the page, which moves while the wheel lets go. So once a one-finger swipe on the
+    // wheel has clearly gone sideways, the page stays still until the finger lifts. A swipe that starts
+    // up or down remains an ordinary page scroll, and two fingers still zoom.
+    let touchX = 0;
+    let touchY = 0;
+    let axis: 'x' | 'y' | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      axis = event.touches.length === 1 && touch ? null : 'y';
+      if (touch) {
+        touchX = touch.clientX;
+        touchY = touch.clientY;
+      }
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (event.touches.length !== 1 || !touch) {
+        axis = 'y';
+        return;
+      }
+      if (axis === null) {
+        const dx = touch.clientX - touchX;
+        const dy = touch.clientY - touchY;
+        if (dx * dx + dy * dy < 25) return;
+        axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (axis === 'x' && event.cancelable) event.preventDefault();
+    };
     // A sideways trackpad swipe (or a tilting mouse wheel) spins it too; vertical scrolling stays the page's.
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || event.deltaX === 0) return;
@@ -366,12 +395,16 @@ export function Gallery() {
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onCancel);
     s.addEventListener('wheel', onWheel, { passive: false });
+    s.addEventListener('touchstart', onTouchStart, { passive: true });
+    s.addEventListener('touchmove', onTouchMove, { passive: false });
     return () => {
       s.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
       s.removeEventListener('wheel', onWheel);
+      s.removeEventListener('touchstart', onTouchStart);
+      s.removeEventListener('touchmove', onTouchMove);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced]);
