@@ -24,6 +24,8 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   return {
     base,
     plugins,
+    // Year of the build, for the © of the pre-rendered page (the browser then shows its own year).
+    define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
     build: preview
       ? {
           outDir: 'dist-preview',

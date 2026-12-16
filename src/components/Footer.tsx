@@ -1,8 +1,16 @@
+import { useSyncExternalStore } from 'react';
 import { footer, nav, site } from '../content';
 import { FooterSkyline } from './FooterSkyline';
 import { LocalTime } from './LocalTime';
 
+const noSubscription = () => () => {};
+const browserYear = () => new Date().getFullYear();
+const buildYear = () => __BUILD_YEAR__;
+
 export function Footer() {
+  // The pre-rendered page carries the year of the build; once the page is loaded, the visitor's
+  // year replaces it. So on 1 January the © moves on by itself, with no new publication.
+  const year = useSyncExternalStore(noSubscription, browserYear, buildYear);
   return (
     <footer className="footer">
       <FooterSkyline />
@@ -25,10 +33,9 @@ export function Footer() {
           </ul>
         </nav>
         <div className="footer-bottom">
-          {/* The year of the build in the pre-rendered page; the browser's year after that. The
-              credits are optional: left empty in the CMS, the line stops after the name. */}
-          <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {site.name}
+          {/* The credits are optional: left empty in the CMS, the line stops after the name. */}
+          <p>
+            © {year} {site.name}
             {footer.credits?.trim() ? ` · ${footer.credits.trim()}` : null}
           </p>
           <p className="footer-clock">

@@ -17,6 +17,9 @@ declare module 'virtual:media' {
   };
 }
 
+/** Year of the build (define in vite.config.ts): the year written in the pre-rendered page. */
+declare const __BUILD_YEAR__: number;
+
 declare module 'virtual:qr' {
   /** QR code of the LinkedIn link from content/site.json: one string per row, 1 = dark module. */
   export const qrLinkedIn: readonly string[];
