@@ -263,7 +263,10 @@ export function siteContent({ root, preview, siteUrl = '', base }) {
       tags.push(`<link rel="manifest" href="${base}site.webmanifest" />`);
     }
     tags.push(`<link rel="preconnect" href="https://cdn.jsdelivr.net" />`);
-    const data = structuredData({ content, siteUrl, buildDate: new Date().toISOString().slice(0, 10), pictures });
+    // Date AND time, in UTC ("2026-12-17T08:47:44Z"): Search Console reads a date alone ("2026-12-17")
+    // as an invalid datetime value for the ProfilePage "dateModified" (non-critical issue, 17/12/2026).
+    const buildDate = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const data = structuredData({ content, siteUrl, buildDate, pictures });
     tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
     return tags.join('\n    ');
   };
