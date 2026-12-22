@@ -14,8 +14,9 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /**
  * Paris by night behind the footer, after the third banner of my LinkedIn profile (see
- * lib/skyline.ts). The tower builds itself when the footer comes into view, then turns slowly,
- * follows the mouse a little and sparkles when the mouse goes over it (a tap on touch screens).
+ * lib/skyline.ts). The tower builds itself when the footer comes into view, then turns slowly.
+ * It leans towards the mouse and its beacon aims a beam at it; on touch screens, a finger on the
+ * footer does the same for a few seconds. It sparkles when the mouse goes over it (or a tap on it).
  * - about 30 frames per second, only while the footer is on screen and the tab is visible;
  * - a still frame on slow devices and with reduced motion.
  */
@@ -51,6 +52,16 @@ export function FooterSkyline() {
     let targetYaw = 0;
     let targetPitch = 0;
     let hover = false;
+    // The pointer, smoothed: where the beam aims and how far the tower leans.
+    let pointerX = 0;
+    let pointerY = 0;
+    let aimX = 0;
+    let aimY = 0;
+    let aim = 0;
+    let lean = 0;
+    let targetLean = 0;
+    let pointerActive = false;
+    let touchUntil = 0;
     let tapUntil = 0;
     let hourly = parisMinute() < 5;
 
@@ -65,6 +76,10 @@ export function FooterSkyline() {
         reveal: easeOut(progress),
         beacon,
         sparkle: !reduced && !frozen && (hover || hourly || performance.now() < tapUntil),
+        lean,
+        aimX,
+        aimY,
+        aim,
       });
     };
 
@@ -113,6 +128,15 @@ export function FooterSkyline() {
       const ease = Math.min(1, dt * 3);
       offsetYaw += (targetYaw - offsetYaw) * ease;
       offsetPitch += (targetPitch - offsetPitch) * ease;
+      if (touchUntil && now > touchUntil) {
+        touchUntil = 0;
+        release();
+      }
+      const follow = Math.min(1, dt * 6);
+      aimX += (pointerX - aimX) * follow;
+      aimY += (pointerY - aimY) * follow;
+      aim += ((pointerActive && progress >= 1 ? 1 : 0) - aim) * Math.min(1, dt * 4);
+      lean += (targetLean - lean) * Math.min(1, dt * 4);
       draw(dt);
     };
 
@@ -128,24 +152,55 @@ export function FooterSkyline() {
 
     const inside = (x: number, y: number) => x >= box.left - 18 && x <= box.right + 18 && y >= box.top - 18 && y <= box.bottom + 6;
 
+    const release = () => {
+      pointerActive = false;
+      targetYaw = 0;
+      targetPitch = 0;
+      targetLean = 0;
+    };
+    // Follows a pointer at (x, y), in CSS pixels of the canvas.
+    const aimAt = (x: number, y: number) => {
+      if (!pointerActive) {
+        // The beam starts from where the pointer is, not from the last place it was.
+        aimX = x;
+        aimY = y;
+      }
+      pointerActive = true;
+      pointerX = x;
+      pointerY = y;
+      targetYaw = (x / Math.max(1, layout.width) - 0.5) * 0.9;
+      targetPitch = (y / Math.max(1, layout.height) - 0.5) * 0.2;
+      // About 9 degrees at most, towards the side of the pointer, stronger when it is close.
+      const reach = Math.max(1, layout.width * 0.6);
+      targetLean = Math.max(-1, Math.min(1, (x - layout.towerX) / reach)) * 0.16;
+    };
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
       const rect = el.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
-      targetYaw = (x / rect.width - 0.5) * 0.9;
-      targetPitch = (y / rect.height - 0.5) * 0.08;
-      hover = inside(x, y);
+      if (event.pointerType === 'mouse') {
+        hover = inside(x, y);
+        aimAt(x, y);
+      } else if (touchUntil) {
+        // A finger moving on the footer (until the browser takes the gesture to scroll).
+        aimAt(x, y);
+        touchUntil = performance.now() + 3000;
+      }
     };
-    const onLeave = () => {
+    const onLeave = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
       hover = false;
-      targetYaw = 0;
-      targetPitch = 0;
+      release();
     };
     const onDown = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') return;
       const rect = el.getBoundingClientRect();
-      if (inside(event.clientX - rect.left, event.clientY - rect.top)) tapUntil = performance.now() + 4000;
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (inside(x, y)) tapUntil = performance.now() + 4000;
+      // On touch screens, the tower follows the finger for three seconds after it lifts.
+      aimAt(x, y);
+      touchUntil = performance.now() + 3000;
     };
 
     const ro = new ResizeObserver(resize);

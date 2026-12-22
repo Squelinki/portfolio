@@ -4,6 +4,8 @@
  * turns slowly in 3D, a network of points in the sky with pulses of light travelling along the
  * links, city lights on the horizon and the tower's beacon sweeping the sky. The tower sparkles
  * like the real one: on demand (mouse over it) and during the first five minutes of every hour.
+ * It also reacts to the visitor: it leans towards the mouse (or the finger) and its beacon aims a
+ * beam of light at it.
  * A plain 2D canvas with a small perspective projection: no WebGL needed.
  */
 
@@ -41,6 +43,12 @@ export interface SkylineState {
   /** Strength of the beacon, from 0 to 1. */
   beacon: number;
   sparkle: boolean;
+  /** Lean of the tower towards the pointer, in radians (positive = to the right), around its base. */
+  lean: number;
+  /** Where the beacon aims, in CSS pixels of the canvas, and how much (0 = free sweep, 1 = aimed). */
+  aimX: number;
+  aimY: number;
+  aim: number;
 }
 
 export interface Box {
@@ -303,7 +311,7 @@ export function createSkyline() {
   let sparkles: { edge: number; t: number; age: number; life: number; size: number }[] = [];
 
   const out: [number, number, number] = [0, 0, 0];
-  const project = (p: V3, yaw: number, pitch: number, L: SkylineLayout) => {
+  const project = (p: V3, yaw: number, pitch: number, L: SkylineLayout, lean = 0) => {
     const cy = Math.cos(yaw);
     const syaw = Math.sin(yaw);
     const x1 = p[0] * cy + p[2] * syaw;
@@ -314,8 +322,18 @@ export function createSkyline() {
     const y2 = yc * cp - z1 * sp;
     const z2 = yc * sp + z1 * cp;
     const scale = (L.towerH * DISTANCE) / (DISTANCE + z2);
-    out[0] = L.towerX + x1 * scale;
-    out[1] = L.baseY - PIVOT * L.towerH - y2 * scale;
+    const dx = x1 * scale;
+    const dy = -PIVOT * L.towerH - y2 * scale;
+    if (lean) {
+      // The tower leans around the middle of its base, which stays on the ground.
+      const c = Math.cos(lean);
+      const s = Math.sin(lean);
+      out[0] = L.towerX + dx * c - dy * s;
+      out[1] = L.baseY + dx * s + dy * c;
+    } else {
+      out[0] = L.towerX + dx;
+      out[1] = L.baseY + dy;
+    }
     out[2] = z2;
     return out;
   };
@@ -328,7 +346,8 @@ export function createSkyline() {
 
   /** Draws one frame and returns the box around the tower (for the mouse). */
   function draw(ctx: CanvasRenderingContext2D, L: SkylineLayout, S: SkylineState): Box {
-    const { yaw, pitch, time } = S;
+    const { yaw, pitch, time, lean } = S;
+    const aim = Math.min(1, Math.max(0, S.aim));
     const reveal = Math.min(1, Math.max(0, S.reveal));
     const height = reveal * 1.02; // the construction reaches the tip slightly before the end
     const skyYaw = yaw * 0.28;
@@ -412,14 +431,36 @@ export function createSkyline() {
       for (let n = 0; n < 2; n++) {
         const a = angle + n * Math.PI;
         const dir: V3 = [Math.cos(a), 0.035, Math.sin(a)];
-        const start = project(tower.beacon, yaw, pitch, L);
+        const start = project(tower.beacon, yaw, pitch, L, lean);
         const x0 = start[0];
         const y0 = start[1];
-        const end = project([tower.beacon[0] + dir[0] * 3, tower.beacon[1] + dir[1] * 3, tower.beacon[2] + dir[2] * 3], yaw, pitch, L);
-        const x1 = end[0];
-        const y1 = end[1];
+        const end = project([tower.beacon[0] + dir[0] * 3, tower.beacon[1] + dir[1] * 3, tower.beacon[2] + dir[2] * 3], yaw, pitch, L, lean);
+        let x1 = end[0];
+        let y1 = end[1];
+        let scale = (L.towerH * DISTANCE) / (DISTANCE + end[2]);
+        let beamAlpha = 1;
+        if (aim > 0) {
+          if (n === 0) {
+            // The first beam turns towards the pointer and reaches past it.
+            const free = Math.atan2(y1 - y0, x1 - x0);
+            const freeLength = Math.hypot(x1 - x0, y1 - y0);
+            const target = Math.atan2(S.aimY - y0, S.aimX - x0);
+            const targetLength = Math.max(L.towerH * 1.1, Math.hypot(S.aimX - x0, S.aimY - y0) * 1.25);
+            let turn = target - free;
+            while (turn > Math.PI) turn -= Math.PI * 2;
+            while (turn < -Math.PI) turn += Math.PI * 2;
+            const ang = free + turn * aim;
+            const len = freeLength + (targetLength - freeLength) * aim;
+            x1 = x0 + Math.cos(ang) * len;
+            y1 = y0 + Math.sin(ang) * len;
+            scale = scale + (L.towerH - scale) * aim;
+            beamAlpha = 1 + 0.6 * aim;
+          } else {
+            // The second beam fades while the first one aims.
+            beamAlpha = 1 - 0.85 * aim;
+          }
+        }
         const length = Math.hypot(x1 - x0, y1 - y0) || 1;
-        const scale = (L.towerH * DISTANCE) / (DISTANCE + end[2]);
         const spread = Math.max(2, 0.11 * scale);
         const nx = -(y1 - y0) / length;
         const ny = (x1 - x0) / length;
@@ -427,7 +468,7 @@ export function createSkyline() {
         beam.addColorStop(0, 'rgba(223,232,255,0.26)');
         beam.addColorStop(0.35, 'rgba(169,198,255,0.07)');
         beam.addColorStop(1, 'rgba(169,198,255,0)');
-        ctx.globalAlpha = S.beacon * (0.55 + 0.45 * Math.min(1, length / (L.towerH * 1.2)));
+        ctx.globalAlpha = Math.min(1, beamAlpha * S.beacon * (0.55 + 0.45 * Math.min(1, length / (L.towerH * 1.2))));
         ctx.fillStyle = beam;
         ctx.beginPath();
         ctx.moveTo(x0 + nx * 1.2, y0 + ny * 1.2);
@@ -436,6 +477,11 @@ export function createSkyline() {
         ctx.lineTo(x0 - nx * 1.2, y0 - ny * 1.2);
         ctx.closePath();
         ctx.fill();
+        if (n === 0 && aim > 0.05) {
+          // A soft spot of light where the beam meets the pointer.
+          sprite(ctx, 'blue', S.aimX, S.aimY, 60 * unit, 0.5 * aim * S.beacon);
+          sprite(ctx, 'white', S.aimX, S.aimY, 14 * unit, 0.35 * aim * S.beacon);
+        }
       }
     }
 
@@ -445,7 +491,7 @@ export function createSkyline() {
     let top = Infinity;
     let bottom = -Infinity;
     tower.nodes.forEach((p, i) => {
-      const q = project(p, yaw, pitch, L);
+      const q = project(p, yaw, pitch, L, lean);
       sx[i] = q[0];
       sy[i] = q[1];
       sz[i] = q[2];
@@ -519,7 +565,7 @@ export function createSkyline() {
     if (reveal < 1) {
       const w = halfWidth(Math.min(height, TOP)) * 1.15;
       const ring = CORNERS.map(([cx, cz]) => {
-        const q = project([cx * w, Math.min(height, 1), cz * w], yaw, pitch, L);
+        const q = project([cx * w, Math.min(height, 1), cz * w], yaw, pitch, L, lean);
         return [q[0], q[1]];
       });
       ctx.globalAlpha = 0.9;
@@ -561,7 +607,7 @@ export function createSkyline() {
     // Beacon at the top.
     if (height >= TOP) {
       const glow = 0.7 + 0.3 * Math.sin(time * 3);
-      const q = project(tower.beacon, yaw, pitch, L);
+      const q = project(tower.beacon, yaw, pitch, L, lean);
       sprite(ctx, 'coral', q[0], q[1], 26 * unit, 0.85 * glow);
       sprite(ctx, 'white', q[0], q[1], 9 * unit, 0.9);
     }
